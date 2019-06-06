@@ -3,7 +3,13 @@
 # 创建和组合 View
 
 > 此部分将指引你构建一个发现和分享您喜爱地方的 iOS app —— `Landmarks` 。首先我们来构建显示地标详细信息的 view。
+>
 > `Landmarks` 使用 `stacks` 将 `image`、`text` 等组件进行组合和分层，以此来给 view 布局。如果想给视图添加地图，我们需要引入标准 `MapKit` 组件。在我们调整设计时，Xcode 可以作出实时反馈，以便我们看到这些调整是如何转换为代码的。
+> 
+> 下载项目文件并按照以下步骤操作。
+>
+> * 预计完成时间：40 分钟
+> * 初始项目文件：[下载](https://docs-assets.developer.apple.com/published/71844d6561/CreatingAndCombiningViews.zip)
 
 ## 1. 创建一个新项目并且浏览 Canvas
 
