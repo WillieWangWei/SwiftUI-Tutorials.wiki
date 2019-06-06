@@ -74,7 +74,7 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/1.6.png)
 
-## 2. 自定义 `Text` View
+## 2. 自定义 Text View
 
 为了自定义 view 的显示，我们可以自己更改代码，或者使用 `inspector` 来帮助我们编写代码。
 
@@ -160,7 +160,7 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/2.6.png)
 
-## 3. 用 `Stacks` 组合 View
+## 3. 用 Stacks 组合 View
 
 在上一节创建标题 view 后，我们来添加 text view，它用来显示地标的详细信息，比如公园的名称和所在的州。
 
@@ -370,7 +370,7 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/3.9.png)
 
-## 4. 自定义 `Image` View
+## 4. 自定义 Image View
 
 搞定名称和位置 view 后，我们来给地标添加图片。
 
@@ -516,7 +516,7 @@ struct CircleImage_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/4.7.png)
 
-## 5. 同时使用 `UIKit ` 和 `SwiftUI`
+## 5. 同时使用 UIKit 和 SwiftUI
 
 至此，我们已准备好创建 map view 了，接下来使用 `MapKit` 中的 `MKMapView` 类来渲染地图。
 
