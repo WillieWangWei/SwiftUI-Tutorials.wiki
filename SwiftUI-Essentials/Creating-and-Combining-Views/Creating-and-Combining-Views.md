@@ -1,4 +1,4 @@
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/0.0.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/0.0.png)
 
 # 创建和组合 View
 
@@ -9,19 +9,19 @@
 
 用 `SwiftUI` 的 app 模板来创建一个新的 Xcode 项目，并且浏览一下这个 canvas。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/1.0.gif)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/1.0.gif)
 
 1.1 打开 Xcode ，在 Xcode 的启动窗口中单击 `Create a new Xcode project` ，或选择 `File` > `New` > `Project` 。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/1.1.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/1.1.png)
 
 1.2 选择 `iOS` 平台， `Single View App` 模板，然后单击 `Next` 。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/1.2.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/1.2.png)
 
 1.3 输入 `Landmarks` 作为 `Product Name` ，勾选 `Use SwiftUI` 复选框，然后单击 `Next` 。选择一个位置保存此项目。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/1.3.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/1.3.png)
 
 1.4 在 `Project navigator` 中，选中 `ContentView.swift` 。
 
@@ -45,12 +45,12 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/1.4.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/1.4.png)
 
 1.5 在 `canvas ` 中，单击 `Resume` 来显示预览。
 > Tip：如果没有 `canvas ` ，选择 `Editor` > `Editor and Canvas` 来显示。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/1.5.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/1.5.png)
 
 1.6 在 `body` 属性中，将 `Hello World` 更改为自己的问候语。更改代码时，预览便会实时更新。
 
@@ -72,7 +72,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/1.6.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/1.6.png)
 
 ## 2. 自定义 `Text` View
 
@@ -80,7 +80,7 @@ struct ContentView_Preview: PreviewProvider {
 
 在构建 `Landmarks` 的过程中，我们可以使用任何编辑器来工作：编写源码、修改 `canvas`、或者通过 `inspectors` ，无论使用哪种工具，代码都会保持更新。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/2.0.gif)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/2.0.gif)
 
 接下来，我们使用 `inspector` 来自定义 `text view` 。
 
@@ -88,17 +88,17 @@ struct ContentView_Preview: PreviewProvider {
 
 编辑窗口显示了可以修改的不同属性，具体取决于其 view 类型。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/2.1.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/2.1.png)
 
 2.2 用 `inspector` 将文本改为 `Turtle Rock` ，这是在 app 中显示的第一个地标的名字。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/2.2.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/2.2.png)
 
 2.3 将 `Font ` 修改为 `Title` 。
 
 这个修改会让文本使用系统字体，之后它就能正确显示用户的偏好字体大小和设置。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/2.3.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/2.3.png)
 
 Edit the code by hand to add the .color(.green) modifier; this changes the text’s color to green.
 
@@ -128,13 +128,13 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/2.4.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/2.4.png)
 
 view 的真实来源是其实是代码，当我们使用 `inspector` 修改或删除 `modifiers` 时，Xcode 会立即更新我们的代码。
 
 2.5 这次我们在代码编辑区按住 `Command` ，单击 `Text` 的声明来打开 `inspector` ，然后选择 `Inspect` 。单击颜色菜单并且选择 `Inherited` ，这样文字又变回了黑色。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/2.5.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/2.5.png)
 
 2.6 注意，Xcode 会自动针对修改来更新代码，例如删除了 `.color(.green)` 。
 
@@ -158,7 +158,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/2.6.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/2.6.png)
 
 ## 3. 用 `Stacks` 组合 View
 
@@ -168,19 +168,19 @@ struct ContentView_Preview: PreviewProvider {
 
 在本节中，我们使用水平的 `stack` 来显示公园的详细信息，再用垂直的 `stack` 将标题放在详细信息的上面。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.0.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.0.png)
 
 我们可以使用 Xcode 的编辑功能将 view 嵌入到一个容器里，也可以使用 `inspector` 或者 `help` 找到更多帮助。
 
 3.1 按住 `Command` 并单击 text view 的初始化方法，在编辑窗口中选择 `Embed in VStack` 。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.1.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.1.png)
 
 接下来，我们从 `Library ` 中拖一个 `Text view` 添加到 `stack` 中。
 
 3.2 单击 `Xco​​de` 右上角的加号按钮 `(+)` 打开 `Library` ，然后拖一个 `Text view` ，放在代码中 `Turtle Rock` 的后面。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.2.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.2.png)
 
 3.3 将 `Placeholder` 改成 `Joshua Tree National Park` 。
 
@@ -206,7 +206,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.3.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.3.png)
 
 调整地点 view 以满足布局需求。
 
@@ -235,7 +235,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.4.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.4.png)
 
 3.5 编辑 `VStack` 的初始化方法，将 view 以 `leading` 方式对齐。
 
@@ -264,13 +264,13 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.5.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.5.png)
 
 接下来，我们在地点的右侧添加另一个 text view 来显示公园所在的州。
 
 3.6 在 `canvas` 中按住 `Command` ，单击 `Joshua Tree National Park` ，然后选择 `Embed in HStack` 。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.6.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.6.png)
 
 3.7 在地点后新加一个 text view，将 `Placeholder` 修改成 `California` ，然后将 `font` 设置成 `.subheadline` 。
 
@@ -301,7 +301,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.7.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.7.png)
 
 3.8 在水平 `stack` 中添加一个 `Spacer` 来分割及固定 `Joshua Tree National Park` 和 `California` ，这样它们就会共享整个屏幕宽度。
 
@@ -335,7 +335,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.8.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.8.png)
 
 3.9 最后，用 `.padding()` 这个修饰方法给地标的名称和信息留出一些空间。
 
@@ -368,7 +368,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.9.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/3.9.png)
 
 ## 4. 自定义 `Image` View
 
@@ -376,19 +376,19 @@ struct ContentView_Preview: PreviewProvider {
 
 这不需要添加很多代码，只需要创建一个自定义 view，然后给图片加上遮罩、边框和阴影即可。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.0.gif)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.0.gif)
 
 首先将图片添加到项目的 `asset catalog` 中。
 
 4.1 在项目的 `Resources` 文件夹中找到 `turtlerock.png` ，将它拖到 `asset catalog` 的编辑器中。 Xcode 会给图片创建一个 `image set` 。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.1.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.1.png)
 
 接下来，创建一个新的 `SwiftUI` view 来自定义 image view。
 
 4.2 选择 `File` > `New` > `File` 打开模板选择器。在 `User Interface` 中，选中 `SwiftUI View` ，然后单击 `Next` 。将文件命名为 `CircleImage.swift` ，然后单击 `Create` 。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.2.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.2.png)
 
 现在准备工作已完成。
 
@@ -412,7 +412,7 @@ struct CircleImage_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.3.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.3.png)
 
 4.4 调用 `.clipShape(Circle())` ，将图像裁剪成圆形。
 
@@ -437,7 +437,7 @@ struct CircleImage_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.4.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.4.png)
 
 4.5 创建另一个 `gray stroke` 的 `circle` ，然后将其作为 `overlay` 添加到图片上，形成图片的边框。
 
@@ -462,7 +462,7 @@ struct CircleImage_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.5.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.5.png)
 
 4.6 接来下，添加一个半径为 10 point 的阴影。
 
@@ -488,7 +488,7 @@ struct CircleImage_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.6.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.6.png)
 
 4.7 将边框的颜色改为 `white` ，完成 image view。
 
@@ -514,7 +514,7 @@ struct CircleImage_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.7.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/4.7.png)
 
 ## 5. 同时使用 `UIKit ` 和 `SwiftUI`
 
@@ -522,13 +522,13 @@ struct CircleImage_Preview: PreviewProvider {
 
 在 `SwiftUI` 中使用 `UIView` 子类，需要将其他 view 包装在遵循 `UIViewRepresentable` 协议的 `SwiftUI` view 中。 `SwiftUI` 包含了和 `WatchKit` 、 `AppKit` view 类似的协议。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/5.0.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/5.0.png)
 
 首先，我们创建一个可以呈现 `MKMapView` 的自定义 view。
 
 5.1 选择 `File` > `New` > `File` ，选择 `iOS` 平台，选择 `SwiftUI View` 模板，然后单击 `Next` 。将新文件命名为 `MapView.swift` ，然后单击 `Create` 。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/5.1.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/5.1.png)
 
 5.2 给 `MapKit` 添加 `import` 语句，声明 `MapView` 类型遵循 `UIViewRepresentable` 。
 
@@ -617,7 +617,7 @@ struct MapView_Preview: PreviewProvider {
 
 片刻之后，你会看到 `Joshua Tree National Park` 的地图，这是 `Turtle Rock` 的故乡。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/5.5.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/5.5.png)
 
 ## 6. 编写详情 View
 
@@ -625,7 +625,7 @@ struct MapView_Preview: PreviewProvider {
 
 继续使用目前的工具，将这些组件组合起来变成符合最终设计的详情 view。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/6.0.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/6.0.png)
 
 6.1 在项目导航中，选中 `ContentView.swift` 文件。
 
@@ -691,7 +691,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/6.2.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/6.2.png)
 
 6.3 将自定义的 `MapView` 添加到 `stack` 顶部，使用 `frame(width:height:)` 方法来设置 `MapView` 的大小。
 
@@ -731,7 +731,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/6.3.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/6.3.png)
 
 6.4 单击 `Live Preview` 按钮，在组合 view 中查看渲染的地图。
 
@@ -775,7 +775,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/6.5.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/6.5.png)
 
 6.6 为了将 `image view` 布局在 `map view` 的顶部，我们需要给图片设置 `-130 points` 的偏移量，并从底部填充 `-130 points` 。
 
@@ -819,7 +819,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/6.6.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/6.6.png)
 
 6.7 在外部 `VStack` 的底部添加一个 `spacer` ，将内容推到屏幕顶端。
 
@@ -863,7 +863,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/6.7.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/6.7.png)
 
 6.8 最后，为了将地图内容扩展到屏幕的上边缘，需要将 `edgesIgnoringSafeArea(.top)` 添加到 map view 中。
 
@@ -908,4 +908,4 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/Creating-and-Combining-Views/Resource/6.8.png)
+![](../SwiftUI-Essentials/Creating-and-Combining-Views/Resource/6.8.png)
