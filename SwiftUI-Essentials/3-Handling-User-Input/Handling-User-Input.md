@@ -266,7 +266,7 @@ struct LandmarkList_Previews: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/3-Handling-User-Input/Resource/3.3.gif)
 
-# 4. 使用 Bindable Object 进行存储
+## 4. 使用 Bindable Object 进行存储
 
 为了让用户控制哪些特定地标被收藏，我们先要把地标数据存储在 `bindable object` 中。
 
@@ -344,7 +344,7 @@ final class UserData: BindableObject  {
 }
 ```
 
-# 5. 在 View 中接受模型对象
+## 5. 在 View 中接受模型对象
 
 现在已经创建了 `UserData` 对象，我们需要更新 view 来将 `UserData` 对象用作 app 的数据存储。
 
@@ -561,7 +561,7 @@ struct LandmarkDetail_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/3-Handling-User-Input/Resource/5.6.png)
 
-# 6. 给每个 Landmark 创建收藏按钮
+## 6. 给每个 Landmark 创建收藏按钮
 
 `Landmarks` app 现在可以在已过滤和未过滤的地标视图之间切换，但收藏的地标仍是硬编码的。为了让用户添加和删除收藏，我们需要在地标详情 view 中添加收藏夹按钮。
 
