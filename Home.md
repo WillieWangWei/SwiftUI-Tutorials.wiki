@@ -1,10 +1,10 @@
-![](./Resource/0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Resource/0.png)
 
 # SwiftUI 简介
 
 `SwiftUI` 是一种为任何 `Apple` 平台声明用户界面的现代化方式。以前所未有的速度，创建漂亮、动态的应用程序。
 
-![](./Resource/1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Resource/1.png)
 
 # 只需要描述一次的布局
 
@@ -25,7 +25,7 @@ List(landmarks) { landmark in
 }
 ```
 
-![](./Resource/2.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Resource/2.png)
 
 # 构建可复用的组件
 
@@ -44,7 +44,7 @@ struct FeatureCard: View {
 }
 ```
 
-![](./Resource/3.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Resource/3.png)
 
 # 精简动画
 
@@ -61,10 +61,10 @@ VStack {
 }
 ```
 
-![](./Resource/4.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Resource/4.png)
 
 # 在 Xcode 中实时预览
 
 无需运行应用程序，即可设计、构建和测试应用程序的界面。使用可交互的预览来测试您的控件和布局。
 
-![](./Resource/5.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Resource/5.png)
