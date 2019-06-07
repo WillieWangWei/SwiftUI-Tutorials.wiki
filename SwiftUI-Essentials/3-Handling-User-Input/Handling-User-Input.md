@@ -272,7 +272,7 @@ struct LandmarkList_Previews: PreviewProvider {
 
 `bindable object` 是数据的自定义对象，它可以从 `SwiftUI` 环境中的存储绑定到 view 上。 `SwiftUI` 监视 `bindable object` 中任何可能影响 view 的修改，并在修改后显示正确的 view 版本。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/3-Handling-User-Input/Resource/4.0.gif)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/3-Handling-User-Input/Resource/4.0.png)
 
 4.1 创建一个新 `Swift` 文件，命名为 `UserData.swift` ，然后声明一个模型类型。
 
