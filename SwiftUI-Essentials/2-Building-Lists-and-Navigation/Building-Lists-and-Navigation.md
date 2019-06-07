@@ -1,6 +1,6 @@
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/0.0.png)
 
-# 构建列表和导航
+# 构建列表与导航
 
 > 完成了基础的地标详情 view 后，我们需要为用户提供查看完整地标列表，以及查看每个地标详情的方法。
 > 
