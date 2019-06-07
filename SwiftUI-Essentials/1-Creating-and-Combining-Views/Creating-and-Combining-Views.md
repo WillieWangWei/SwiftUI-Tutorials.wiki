@@ -184,7 +184,7 @@ struct ContentView_Preview: PreviewProvider {
 
 接下来，我们从 `Library ` 中拖一个 `Text view` 添加到 `stack` 中。
 
-3.2 单击 `Xco​​de` 右上角的加号按钮 `(+)` 打开 `Library` ，然后拖一个 `Text view` ，放在代码中 `Turtle Rock` 的后面。
+3.2 单击 Xco​​de 右上角的加号按钮 `(+)` 打开 `Library` ，然后拖一个 `Text view` ，放在代码中 `Turtle Rock` 的后面。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/3.2.png)
 
