@@ -4,7 +4,7 @@
 * [处理用户输入](./Handling-User-Input)
 
 ## 绘制与动画
-* 绘制路径和形状
+* [绘制路径和形状](./Drawing-Paths-and-Shapes)
 * 动画视图与转场
 
 ## App 设计与布局
