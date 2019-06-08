@@ -262,7 +262,7 @@ struct LandmarkList_Previews: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/3-Handling-User-Input/Resource/3.2.png)
 
-使用实时预览并点击切换来尝试这个新功能。
+3.3 使用实时预览并点击切换来尝试这个新功能。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/3-Handling-User-Input/Resource/3.3.gif)
 
