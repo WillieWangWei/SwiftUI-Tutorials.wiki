@@ -1,4 +1,4 @@
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/0.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/0.0.png)
 
 # 绘制 Path 和 Shape
 
@@ -15,11 +15,11 @@
 
 首先我们创建一个使用 `SwiftUI` 中矢量绘图 API 的徽章 view 。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/1.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/1.0.png)
 
 1.1 选择 `File` > `New` > `File` ，从 `iOS Templates` 中选择 `SwiftUI View` 。单击 `Next` ，命名为 `Badge` ，单击 `Create` 。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/1.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/1.1.png)
 
 1.2 在定义徽章的 `shape` 前，先让 Badge view 显示 `Badge` 。
 
@@ -43,13 +43,13 @@ struct Badge_Previews: PreviewProvider {
 #endif
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/1.2.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/1.2.png)
 
 ## 2. 绘制 Badge 的背景
 
 用 `SwiftUI` 中的图形 API 绘制自定义的徽章 `shape` 。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/2.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/2.0.png)
 
 2.1 查看 `HexagonParameters.swift` 文件中的代码。
 
@@ -205,7 +205,7 @@ struct Badge_Previews: PreviewProvider {
 #endif
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/2.4.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/2.4.png)
 
 现在我们的六角形看起来不对劲，但这是正常的。在接下来的几个步骤中，我们会让六边形看起来更像本开文头所示的徽章形状。
 
@@ -261,7 +261,7 @@ struct Badge_Previews: PreviewProvider {
 #endif
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/2.5.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/2.5.png)
 
 把徽章的 `path` 包装在一个 `GeometryReader` 中，这样徽章就不会用硬编码的大小（100）而是使用其所包含 view 的大小。
 
@@ -319,7 +319,7 @@ struct Badge_Previews: PreviewProvider {
 #endif
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/2.6.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/2.6.png)
 
 2.7 使用 `xScale` 和 `xOffset` 调整变量将徽章置于其几何体中心。
 
@@ -378,7 +378,7 @@ struct Badge_Previews: PreviewProvider {
 #endif
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/2.7.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/2.7.png)
 
 参照设计，把徽章背景的纯黑色改成渐变色。
 
@@ -443,7 +443,7 @@ struct Badge_Previews: PreviewProvider {
 #endif
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/2.8.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/2.8.png)
 
 2.9 把 `aspectRatio(_:contentMode:)` 方法应用到渐变的填充上。
 
@@ -511,7 +511,7 @@ struct Badge_Previews: PreviewProvider {
 #endif
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/2.9.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/2.9.png)
 
 ## 3. 绘制 Badge Symbol
 
@@ -519,7 +519,7 @@ struct Badge_Previews: PreviewProvider {
 
 山峰由两个形状组成：一个代表峰顶的雪盖，另一个代表沿途的植被。我们使用两个三角形的 `shape` 绘制它们，然后由一个小间隙分开。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/3.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/3.0.png)
 
 3.1 创建一个名为 `BadgeBackground.swift` 的新文件，将徽章 view 的主体封装为新文件中的 `BadgeBackground` view，作为为其他视图创建 `Badge` view 的一部分。
 
@@ -670,7 +670,7 @@ struct BadgeSymbol_Previews: PreviewProvider {
 #endif
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/3.4.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/3.4.png)
 
 3.5 绘制 `symbol` 的底部。
 
@@ -722,7 +722,7 @@ struct BadgeSymbol_Previews: PreviewProvider {
 #endif
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/3.5.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/3.5.png)
 
 3.6 按照设计，给 `symbol` 填充颜色。
 
@@ -775,7 +775,7 @@ struct BadgeSymbol_Previews: PreviewProvider {
 #endif
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/3.6.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/3.6.png)
 
 ## 4. 组合 Badge 的前景和背景
 
@@ -783,7 +783,7 @@ struct BadgeSymbol_Previews: PreviewProvider {
 
 我们来定义一个新的旋转类型，并利用 `ForEach` view 让山峰 `shape` 的多个副本保持相同的设置 。
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/4.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/4.0.png)
 
 4.1 创建一个新的 `RotatedBadgeSymbol` view 来封装旋转的 `symbol` 。
 
@@ -811,7 +811,7 @@ struct RotatedBadgeSymbol_Previews: PreviewProvider {
 }
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/4.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/4.1.png)
 
 4.2 在 `Badge.swift` 中，在一个 `ZStack` 中把徽章的 `symbol` 叠加在徽章的背景上。
 
@@ -844,7 +844,7 @@ struct Badge_Previews: PreviewProvider {
 #endif
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/4.2.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/4.2.png)
 
 现在徽章 `symbol` 与预期的设计相比，它与背景的比例太大。
 
@@ -883,7 +883,7 @@ struct Badge_Previews: PreviewProvider {
 #endif
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/4.3.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/4.3.png)
 
 4.4 添加 `ForEach` view 来旋转并显示徽章 `symbol` 的副本。
 
@@ -929,4 +929,4 @@ struct Badge_Previews: PreviewProvider {
 #endif
 ```
 
-![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/Resource/4.4.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/1-Drawing-Paths-and-Shapes/Resource/4.4.png)
