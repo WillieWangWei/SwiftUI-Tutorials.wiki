@@ -5,7 +5,7 @@
 
 ## 绘制与动画
 * [绘制路径和形状](./Drawing-Paths-and-Shapes)
-* 动画视图与转场
+* [动画视图与转场](./Animating-Views-and-Transitions)
 
 ## App 设计与布局
 * 组合复杂界面
