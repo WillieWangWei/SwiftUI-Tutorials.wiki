@@ -9,7 +9,7 @@
 
 ## App 设计与布局
 * [组合复杂界面](./Composing-Complex-Interfaces)
-* 使用 UI 控件
+* [使用 UI 控件](./Working-with-UI-Controls)
 
 ## 框架综合
 * UIKit 接口
