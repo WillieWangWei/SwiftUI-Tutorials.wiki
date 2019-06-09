@@ -1,4 +1,4 @@
-![](./Resource/0.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/0.0.png)
 
 # 组合复杂界面
 
@@ -13,7 +13,7 @@
 
 现在我们已经做好了 `Landmarks` app 所需的所有 view，是时候给它们一个统一的 home view 了。 home view 不仅包含了所有其他 view，还提供了浏览和显示地标的方法。
 
-![](./Resource/1.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/1.0.png)
 
 1.1 在一个新文件 `Home.swift` 中创建一个自定义 view `CategoryHome` 。
 
@@ -37,7 +37,7 @@ struct CategoryHome_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/1.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/1.1.png)
 
 1.2 修改 `SceneDelegate` ，把显示的地标列表换成 `CategoryHome` view 。
 
@@ -93,7 +93,7 @@ struct CategoryHome_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/1.3.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/1.3.png)
 
 1.4 把导航栏设置成 `Featured` 。
 
@@ -120,13 +120,13 @@ struct CategoryHome_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/1.4.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/1.4.png)
 
 ## 2. 创建一个分类列表
 
 `Landmarks` app 以垂直的独立 `row` 显示所有分类，这给浏览提供了便利。我们可以通过组合垂直和水平 `stacks` ，并给列表添加滚动来完成此需求。
 
-![](./Resource/2.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/2.0.png)
 
 2.1 使用 `Dictionary` 结构的初始化方法 `init(grouping:by:)` 把地标组合到分类中，输入地标的 `category` 属性。
 
@@ -200,13 +200,13 @@ struct CategoryHome_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/2.2.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/2.2.png)
 
 ## 3. 给 Landmarks 添加 Row
 
 `Landmarks` 在一个水平滚动的 `row` 上显示每个分类。添加一个新的 view 类型来表示 `row` ，然后在这个新 view 中显示该分类所有的地标。
 
-![](./Resource/3.0.gif)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/3.0.gif)
 
 3.1 定义一个新的自定义 view 来保存 `row` 的内容。
 
@@ -239,7 +239,7 @@ struct CategoryRow_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/3.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/3.1.png)
 
 更新 `CategoryRow` 的 `body` ，给新的 `row` 类型传入分类信息。
 
@@ -280,7 +280,7 @@ struct CategoryRow_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/3.2.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/3.2.png)
 
 3.3 在一个 `HStack` 中显示分类中的地标。
 
@@ -314,7 +314,7 @@ struct CategoryRow_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/3.3.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/3.3.png)
 
 3.4 调用 `frame(width:height:)` 让 `row` 的空间大一些，然后把 `stack` 包装在一个 `ScrollView` 中。
 
@@ -360,7 +360,7 @@ struct CategoryRow_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/3.4.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/3.4.png)
 
 ## 4. 组合 Home View
 
@@ -368,7 +368,7 @@ struct CategoryRow_Previews: PreviewProvider {
 
 重新使用我们在 [创建和组合 view](https://github.com/WillieWangWei/SwiftUI-Tutorials/wiki/Creating-and-Combining-Views) 中的 view 来创建类似但更简单的 view 预览，它们用来显示地标分类和特征。
 
-![](./Resource/4.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/4.0.png)
 
 4.1 在 `CategoryRow` 下面创建一个自定义 view `CategoryItem` ，然后用新 view 替换包含地标名称的 `Text` 。
 
@@ -426,7 +426,7 @@ struct CategoryRow_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/4.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/4.1.png)
 
 4.2 在 `Home.swift` 中添加一个简单的 view `FeaturedLandmarks` ，用来显示只有被标记了 `isFeatured` 的地标。
 
@@ -481,7 +481,7 @@ struct CategoryHome_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/4.2.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/4.2.png)
 
 4.3 把地标预览两边的 `edge insets` 都设置成 `zero` ，这样内容就可以展开到显示的边缘。
 
@@ -537,13 +537,13 @@ struct CategoryHome_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/4.3.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/4.3.png)
 
 ## 5. 在 Sections 之间添加导航
 
 现在，在 home view 中可以看到所有不同分类的地标，用户需要一种方法来访问 app 中的每个部分。使用 `navigation` 和 `presentation` API 可以从 `home view` 中导航到详情 view ，收藏列表和用户的 `profile` 。
 
-![](./Resource/5.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/5.0.png)
 
 5.1 在 `CategoryRow.swift` 中，把现有的 `CategoryItem` 包装在一个 `NavigationButton` 中。
 
@@ -609,7 +609,7 @@ struct CategoryRow_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/5.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/5.1.png)
 
 5.2 通过应用 `renderingMode(_:)` 和 `color(_:)` 方法改变分类项的导航外观。
 
@@ -677,7 +677,7 @@ struct CategoryRow_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/5.2.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/5.2.png)
 
 5.3 在 `Home.swift` 中，在 tab bar 中点击 profile icon ，添加一个模态 view 来显示用户的 `profile` 。
 
@@ -742,7 +742,7 @@ struct CategoryHome_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/5.3.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/5.3.png)
 
 5.4 添加一个 `navigation button` 来 home 界面，它指向一个包含所有地标的可过滤列表。
 
@@ -811,7 +811,7 @@ struct CategoryHome_Previews: PreviewProvider {
 #endif
 ```
 
-![](./Resource/5.4.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/5.4.png)
 
 5.5 在 `LandmarkList.swift` 中，移除包装地标列表的 `NavigationView` ，并且把它添加到预览中。
 
@@ -855,4 +855,4 @@ struct LandmarkList_Previews: PreviewProvider {
 }
 ```
 
-![](./Resource/5.5.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/App-Design-and-Layout/1-Composing-Complex-Interfaces/Resource/5.5.png)
