@@ -778,7 +778,7 @@ struct PageView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/1-Interfacing-with-UIKit/Resource/4.2.png)
 
-接下来然 page control 可以交互，以便用户可以点击一侧或另一侧在页面之间移动。
+接下来让 page control 可以交互，以便用户可以点击一侧或另一侧在页面之间移动。
 
 4.3 在 `PageControl` 中创建嵌套的 `Coordinator` 类型，然后添加一个 `Coordinator()` 方法来创建并返回一个新的 `coordinator` 。
 
