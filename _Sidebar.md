@@ -8,7 +8,7 @@
 * [动画视图与转场](./Animating-Views-and-Transitions)
 
 ## App 设计与布局
-* 组合复杂界面
+* [组合复杂界面](./Composing-Complex-Interfaces)
 * 使用 UI 控件
 
 ## 框架综合
