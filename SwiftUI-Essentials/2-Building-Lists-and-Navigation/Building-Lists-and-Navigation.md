@@ -9,7 +9,7 @@
 > 下载项目文件并按照以下步骤操作。
 >
 > * 预计完成时间：35 分钟
-> * 初始项目文件：[下载](https://docs-assets.developer.apple.com/published/d27acff90f/BuildingListsAndNavigation.zip)
+> * 初始项目文件：[下载](https://docs-assets.developer.apple.com/published/7b750bab0a/BuildingListsAndNavigation.zip)
 
 ## 1. 了解样本数据
 
