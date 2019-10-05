@@ -10,7 +10,7 @@
 
 为你的视图声明任何状态的内容和布局，一旦状态发生改变， `SwiftUI` 会自动更新视图的渲染。
 
-```
+```Swift
 List(landmarks) { landmark in
    HStack {
       Image(landmark.thumbnail)
@@ -31,7 +31,7 @@ List(landmarks) { landmark in
 
 将小型、独立视图组合到更大，更复杂的界面中。在任何为 `Apple` 平台所设计的应用之间，共享您的自定义视图。
 
-```
+```Swift
 struct FeatureCard: View {
    var landmark: Landmark
    
@@ -50,7 +50,7 @@ struct FeatureCard: View {
 
 创建平滑的动画就像调用单个方法一样简单。 `SwiftUI` 会在必要时自动计算并过渡动画。
 
-```
+```Swift
 VStack {
    Badge()
       .frame(width: 300, height: 300)
