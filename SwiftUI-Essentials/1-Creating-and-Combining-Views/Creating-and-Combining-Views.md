@@ -1,19 +1,21 @@
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/0.0.png)
 
-# 创建和组合 View
+# 创建和组合视图
 
-> 此部分将指引你构建一个发现和分享您喜爱地方的 iOS app —— `Landmarks` 。首先我们来构建显示地标详细信息的 view。
+> 此部分将指引你构建一个发现和分享您喜爱地方的 iOS app —— `Landmarks` 。首先我们来构建显示地标详细信息的视图。
 >
-> `Landmarks` 使用 `stacks` 将 `image`、`text` 等组件进行组合和分层，以此来给 view 布局。如果想给视图添加地图，我们需要引入标准 `MapKit` 组件。在我们调整设计时，Xcode 可以作出实时反馈，以便我们看到这些调整是如何转换为代码的。
+> `Landmarks` 使用 `stacks` 将 `image`、`text` 等组件进行组合和分层，以此来给视图布局。如果想给视图添加地图，我们需要引入标准 `MapKit` 组件。在我们调整设计时，Xcode 可以作出实时反馈，以便我们看到这些调整是如何转换为代码的。
 > 
 > 下载项目文件并按照以下步骤操作。
 >
 > * 预计完成时间：40 分钟
-> * 初始项目文件：[下载](https://docs-assets.developer.apple.com/published/71844d6561/CreatingAndCombiningViews.zip)
+> * 初始项目文件：[下载](https://docs-assets.developer.apple.com/published/c2c7dffe44/CreatingAndCombiningViews.zip)
 
-## 1. 创建一个新项目并且浏览 Canvas
+## 1. 创建一个新项目并且浏览画布
 
-用 `SwiftUI` 的 app 模板来创建一个新的 Xcode 项目，并且浏览一下这个 canvas。
+创建一个使用 `SwiftUI` 的 Xcode 项目，先浏览一下画布，预览区和 `SwiftUI` 的模版代码。
+
+要在 Xcode 中使用画布，需要确保你的 Mac 系统为 macOS Catalina 10.15。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/1.0.gif)
 
@@ -25,24 +27,26 @@
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/1.2.png)
 
-1.3 输入 `Landmarks` 作为 `Product Name` ，勾选 `Use SwiftUI` 复选框，然后单击 `Next` 。选择一个位置保存此项目。
+1.3 输入 `Landmarks` 作为项目名，勾选 `Use SwiftUI` 复选框，然后单击 `Next` 。选择一个位置保存此项目。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/1.3.png)
 
-1.4 在 `Project navigator` 中，选中 `ContentView.swift` 。
+1.4 在项目导航栏中，选中 `ContentView.swift` 。
 
-默认情况下， `SwiftUI` view 文件声明了两个结构体。第一个结构体遵循 `View` 协议，描述 view 的内容和布局。第二个结构体声明该 view 的预览。
+`SwiftUI` view 文件默认声明了两个结构体。第一个结构体遵循 `View` 协议，描述视图的内容和布局。第二个结构体声明该视图的预览。
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
+//
 struct ContentView: View {
     var body: some View {
         Text("Hello World")
     }
 }
+//
 
 struct ContentView_Preview: PreviewProvider {
     static var previews: some View {
@@ -53,21 +57,25 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/1.4.png)
 
-1.5 在 `canvas ` 中，单击 `Resume` 来显示预览。
-> Tip：如果没有 `canvas ` ，选择 `Editor` > `Editor and Canvas` 来显示。
+1.5 在画布中，单击 `Resume` 来显示预览。
+> Tip：如果画布没有出现，可以选择 `Editor` > `Editor and Canvas` 来显示。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/1.5.png)
 
-1.6 在 `body` 属性中，将 `Hello World` 更改为自己的问候语。更改代码时，预览便会实时更新。
+1.6 在 `body` 属性中，将 `Hello World` 更改为自己的问候语。
+
+更改代码的同时，预览也会实时更新。
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
+        //
         Text("Hello SwiftUI!")
+        //
     }
 }
 
@@ -80,50 +88,48 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/1.6.png)
 
-## 2. 自定义 Text View
+## 2. 自定义文字视图
 
-为了自定义 view 的显示，我们可以自己更改代码，或者使用 `inspector` 来帮助我们编写代码。
+我们可以更改代码，或者使用检查器帮助我们编写代码，来自定义视图的显示。
 
-在构建 `Landmarks` 的过程中，我们可以使用任何编辑器来工作：编写源码、修改 `canvas`、或者通过 `inspectors` ，无论使用哪种工具，代码都会保持更新。
+在构建 `Landmarks` 的过程中，我们可以使用任何方式来实现：编写源码、修改画布、或者通过检查器，无论使用哪种工具，代码都会保持更新。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/2.0.gif)
 
-接下来，我们使用 `inspector` 来自定义 `text view` 。
+接下来，我们使用检查器来自定义文字视图。
 
 2.1 在预览中，按住 `Command` 并单击问候语来显示编辑窗口，然后选择 `Inspect` 。
 
-编辑窗口显示了可以修改的不同属性，具体取决于其 view 类型。
+编辑窗口会显示可以修改的不同属性，具体取决于其视图类型。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/2.1.png)
 
-2.2 用 `inspector` 将文本改为 `Turtle Rock` ，这是在 app 中显示的第一个地标的名字。
+2.2 用检查器将文本改为 `Turtle Rock` ，这是在 app 中显示的第一个地标的名字。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/2.2.png)
 
-2.3 将 `Font ` 修改为 `Title` 。
+2.3 将 `Font` 修饰符改为 `Title` 。
 
-这个修改会让文本使用系统字体，之后它就能正确显示用户的偏好字体大小和设置。
+这个修改会让文本使用系统字体，之后它就能正确适应用户的偏好字体大小和设置。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/2.3.png)
 
-Edit the code by hand to add the .color(.green) modifier; this changes the text’s color to green.
+为了自定义 `SwiftUI` 视图，我们可以调用称为 `修饰符(modifier)`的方法。修饰符会包装视图来更改其显示或其他属性。每个修饰符都会返回一个新视图，因此常常链式调用多个修饰符。
 
-To customize a SwiftUI view, you call methods called modifiers. Modifiers wrap a view to change its display or other properties. Each modifier returns a new view, so it’s common to chain multiple modifiers, stacked vertically.
-
-2.4 在代码中添加 `.color(.green)` ，将文本的颜色更改为绿色。
-
-如果想自定义 `SwiftUI` 的 view，我们可以调用一类叫做 `modifiers` 的方法。这类方法通过包装一个 view 来改变它的显示或者其他属性。每个 `modifiers` 方法会返回一个新的 view，因此我们可以链式调用多个 `modifiers` 方法。
+2.4 在代码中添加 `foregroundColor(.green)` 修饰符，将文本的颜色更改为绿色。
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
         Text("Turtle Rock")
             .font(.title)
-            .color(.green)
+            //
+            .foregroundColor(.green)
+            //
     }
 }
 
@@ -136,24 +142,25 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/2.4.png)
 
-view 的真实来源是其实是代码，当我们使用 `inspector` 修改或删除 `modifiers` 时，Xcode 会立即更新我们的代码。
+视图是代码的真实反馈，所以当我们使用检查器修改或删除修饰符时，Xcode 也会立即更新我们的代码。
 
-2.5 这次我们在代码编辑区按住 `Command` ，单击 `Text` 的声明来打开 `inspector` ，然后选择 `Inspect` 。单击颜色菜单并且选择 `Inherited` ，这样文字又变回了黑色。
+2.5 这次我们在代码编辑区按住 `Command` ，单击 `Text` 的声明来打开检查器，然后选择 `Inspect` 。单击 `Color` 菜单并且选择 `Inherited` ，这样文字又变回了黑色。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/2.5.png)
 
-2.6 注意，Xcode 会自动针对修改来更新代码，例如删除了 `.color(.green)` 。
+2.6 注意，Xcode 会自动针对修改来更新代码，例如删除了 `foregroundColor(.green)` 修饰符。
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
         Text("Turtle Rock")
             .font(.title)
-
+            //
+            //
     }
 }
 
@@ -166,19 +173,19 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/2.6.png)
 
-## 3. 用 Stacks 组合 View
+## 3. 用 Stack 组合视图
 
-在上一节创建标题 view 后，我们来添加 text view，它用来显示地标的详细信息，比如公园的名称和所在的州。
+在上一节创建标题视图后，我们来添加用来显示地标的详细信息的文字视图，比如公园的名称和所在的州。
 
-在创建 `SwiftUI` view 时，我们可以在 view 的 `body` 属性中描述其内容、布局和行为。由于 `body` 属性仅返回单个 view，所以我们可以使用 `Stacks` 来组合和嵌入多个 view，让它们以水平、垂直或从后到前的顺序组合在一起。
+在创建 `SwiftUI` 视图时，我们可以在视图的 `body` 属性中描述其内容、布局和行为。由于 `body` 属性仅返回单个视图，所以我们可以使用 `Stack` 来组合和嵌入多个视图，让它们以水平、垂直或从后到前的顺序组合在一起。
 
 在本节中，我们使用水平的 `stack` 来显示公园的详细信息，再用垂直的 `stack` 将标题放在详细信息的上面。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/3.0.png)
 
-我们可以使用 Xcode 的编辑功能将 view 嵌入到一个容器里，也可以使用 `inspector` 或者 `help` 找到更多帮助。
+我们可以使用 Xcode 的结构编辑功能将一个视图嵌入到一个容器里，也可以使用检查器或 `help` 找到更多帮助。
 
-3.1 按住 `Command` 并单击 text view 的初始化方法，在编辑窗口中选择 `Embed in VStack` 。
+3.1 按住 `Command` 并单击文字视图的初始化方法，在编辑窗口中选择 `Embed in VStack` 。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/3.1.png)
 
@@ -192,7 +199,7 @@ struct ContentView_Preview: PreviewProvider {
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
@@ -200,7 +207,9 @@ struct ContentView: View {
         VStack {
             Text("Turtle Rock")
                 .font(.title)
+            //
             Text("Joshua Tree National Park")
+            //
         }
     }
 }
@@ -214,13 +223,13 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/3.3.png)
 
-调整地点 view 以满足布局需求。
+调整地点视图以达到布局需求。
 
-3.4 将地点 view 的 `font` 设置成 `.subheadline` 。
+3.4 将地点视图的 `font` 设置成 `subheadline` 。
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
@@ -229,7 +238,9 @@ struct ContentView: View {
             Text("Turtle Rock")
                 .font(.title)
             Text("Joshua Tree National Park")
+                //
                 .font(.subheadline)
+                //
         }
     }
 }
@@ -249,16 +260,18 @@ struct ContentView_Preview: PreviewProvider {
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
+        //
         VStack(alignment: .leading) {
+        //
             Text("Turtle Rock")
                 .font(.title)
             Text("Joshua Tree National Park")
-                .font(.subheadline)3
+                .font(.subheadline)
         }
     }
 }
@@ -272,17 +285,17 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/3.5.png)
 
-接下来，我们在地点的右侧添加另一个 text view 来显示公园所在的州。
+接下来，我们在地点的右侧添加另一个文字视图来显示公园所在的州。
 
-3.6 在 `canvas` 中按住 `Command` ，单击 `Joshua Tree National Park` ，然后选择 `Embed in HStack` 。
+3.6 在画布中按住 `Command` ，单击 `Joshua Tree National Park` ，然后选择 `Embed in HStack` 。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/3.6.png)
 
-3.7 在地点后新加一个 text view，将 `Placeholder` 修改成 `California` ，然后将 `font` 设置成 `.subheadline` 。
+3.7 在地点后新加一个 text view，将 `Placeholder` 修改成 `California` ，然后将 `font` 设置成 `subheadline` 。
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
@@ -293,8 +306,10 @@ struct ContentView: View {
             HStack {
                 Text("Joshua Tree National Park")
                     .font(.subheadline)
+                //
                 Text("California")
                     .font(.subheadline)
+                //
             }
         }
     }
@@ -311,11 +326,11 @@ struct ContentView_Preview: PreviewProvider {
 
 3.8 在水平 `stack` 中添加一个 `Spacer` 来分割及固定 `Joshua Tree National Park` 和 `California` ，这样它们就会共享整个屏幕宽度。
 
-`spacer` 能展开它包含的 view ，使它们共用其父 view 的所有空间，而不是仅通过其内容定义其大小。
+`spacer` 能撑开 `stack` 所包含的视图，使它们共用其父视图的所有空间，而不是仅通过其内容定义其大小。
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
@@ -326,7 +341,9 @@ struct ContentView: View {
             HStack {
                 Text("Joshua Tree National Park")
                     .font(.subheadline)
+                //
                 Spacer()
+                //
                 Text("California")
                     .font(.subheadline)
             }
@@ -343,11 +360,11 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/3.8.png)
 
-3.9 最后，用 `.padding()` 这个修饰方法给地标的名称和信息留出一些空间。
+3.9 最后，用 `padding()` 修饰符给地标的名称和信息留出一些空间。
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
@@ -363,7 +380,9 @@ struct ContentView: View {
                     .font(.subheadline)
             }
         }
+        //
         .padding()
+        //
     }
 }
 
@@ -376,11 +395,11 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/3.9.png)
 
-## 4. 自定义 Image View
+## 4. 自定义图片视图
 
-搞定名称和位置 view 后，我们来给地标添加图片。
+搞定名称和位置视图后，我们来给地标添加图片。
 
-这不需要添加很多代码，只需要创建一个自定义 view，然后给图片加上遮罩、边框和阴影即可。
+这不需要添加很多代码，只需要创建一个自定义视图，然后给图片加上遮罩、边框和阴影即可。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/4.0.gif)
 
@@ -390,7 +409,7 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/4.1.png)
 
-接下来，创建一个新的 `SwiftUI` view 来自定义 image view。
+接下来，创建一个新的 `SwiftUI` 视图来自定义图片视图。
 
 4.2 选择 `File` > `New` > `File` 打开模板选择器。在 `User Interface` 中，选中 `SwiftUI View` ，然后单击 `Next` 。将文件命名为 `CircleImage.swift` ，然后单击 `Create` 。
 
@@ -398,16 +417,18 @@ struct ContentView_Preview: PreviewProvider {
 
 现在准备工作已完成。
 
-4.3 使用 `Image(_:)` 初始化方法将 text view 替换为 `Turtle Rock` 的图片。
+4.3 使用 `Image(_:)` 初始化方法将文字视图替换为 `Turtle Rock` 的图片。
 
 > CircleImage.swift
 
-```
+```swift
 import SwiftUI
 
 struct CircleImage: View {
     var body: some View {
+        //
         Image("turtlerock")
+        //
     }
 }
 
@@ -422,17 +443,19 @@ struct CircleImage_Preview: PreviewProvider {
 
 4.4 调用 `.clipShape(Circle())` ，将图像裁剪成圆形。
 
-`Circle` 可以当做一个蒙版的形状，也可以通过 `stroke` 或 `fill` 形成 view。
+`Circle` 可以当做一个蒙版的形状，也可以通过 `stroke` 或 `fill` 绘制视图。
 
 > CircleImage.swift
 
-```
+```swift
 import SwiftUI
 
 struct CircleImage: View {
     var body: some View {
         Image("turtlerock")
+            //
             .clipShape(Circle())
+            //
     }
 }
 
@@ -449,15 +472,17 @@ struct CircleImage_Preview: PreviewProvider {
 
 > CircleImage.swift
 
-```
+```swift
 import SwiftUI
 
 struct CircleImage: View {
     var body: some View {
         Image("turtlerock")
             .clipShape(Circle())
+            //
             .overlay(
                 Circle().stroke(Color.gray, lineWidth: 4))
+            //
     }
 }
 
@@ -470,11 +495,11 @@ struct CircleImage_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/4.5.png)
 
-4.6 接来下，添加一个半径为 10 point 的阴影。
+4.6 接来下，添加一个半径为 10 点的阴影。
 
 > CircleImage.swift
 
-```
+```swift
 import SwiftUI
 
 struct CircleImage: View {
@@ -483,7 +508,9 @@ struct CircleImage: View {
             .clipShape(Circle())
             .overlay(
                 Circle().stroke(Color.gray, lineWidth: 4))
+            //
             .shadow(radius: 10)
+            //
     }
 }
 
@@ -496,11 +523,11 @@ struct CircleImage_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/4.6.png)
 
-4.7 将边框的颜色改为 `white` ，完成 image view。
+4.7 将边框的颜色改为 `white` ，完成图片视图。
 
 > CircleImage.swift
 
-```
+```swift
 import SwiftUI
 
 struct CircleImage: View {
@@ -508,7 +535,9 @@ struct CircleImage: View {
         Image("turtlerock")
             .clipShape(Circle())
             .overlay(
+                //
                 Circle().stroke(Color.white, lineWidth: 4))
+                //
             .shadow(radius: 10)
     }
 }
@@ -524,13 +553,13 @@ struct CircleImage_Preview: PreviewProvider {
 
 ## 5. 同时使用 UIKit 和 SwiftUI
 
-至此，我们已准备好创建 map view 了，接下来使用 `MapKit` 中的 `MKMapView` 类来渲染地图。
+至此，我们已准备好创建地图视图了，接下来使用 `MapKit` 中的 `MKMapView` 类来渲染地图。
 
-在 `SwiftUI` 中使用 `UIView` 子类，需要将其他 view 包装在遵循 `UIViewRepresentable` 协议的 `SwiftUI` view 中。 `SwiftUI` 包含了和 `WatchKit` 、 `AppKit` view 类似的协议。
+在 `SwiftUI` 中使用 `UIView` 子类，需要将其他视图包装在遵循 `UIViewRepresentable` 协议的 `SwiftUI` 视图中。 `SwiftUI` 包含了和 `WatchKit` 、 `AppKit` 视图类似的协议。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/5.0.png)
 
-首先，我们创建一个可以呈现 `MKMapView` 的自定义 view。
+首先，我们创建一个可以呈现 `MKMapView` 的自定义视图。
 
 5.1 选择 `File` > `New` > `File` ，选择 `iOS` 平台，选择 `SwiftUI View` 模板，然后单击 `Next` 。将新文件命名为 `MapView.swift` ，然后单击 `Create` 。
 
@@ -542,11 +571,13 @@ struct CircleImage_Preview: PreviewProvider {
 
 > MapView.swift
 
-```
+```swift
 import SwiftUI
+//
 import MapKit
 
 struct MapView: UIViewRepresentable {
+//
     var body: some View {
         Text("Hello World")
     }
@@ -559,22 +590,21 @@ struct MapView_Preview: PreviewProvider {
 }
 ```
 
-`UIViewRepresentable` 协议需要实现两个方法： `makeUIView(context:)` 用来创建一个 `MKMapView`， `updateUIView(_:context:)` 用来配置 view 并响应修改。
+`UIViewRepresentable` 协议需要实现两个方法： `makeUIView(context:)` 用来创建一个 `MKMapView`， `updateUIView(_:context:)` 用来配置视图并响应修改。
 
 5.3 用 `makeUIView(context:)` 方法替换 `body` 属性，该方法创建并返回一个空的 `MKMapView`。
 
 > MapView.swift
 
-```
+```swift
 import SwiftUI
 import MapKit
 
 struct MapView: UIViewRepresentable {
-	
-	typealias UIViewType = MKMapView
-
-    func makeUIView(context: UIViewRepresentableContext<MapView>) -> MKMapView {
-        return MKMapView(frame: .zero)
+    //
+    func makeUIView(context: Context) -> MKMapView {
+        MKMapView(frame: .zero)
+    //
     }
 }
 
@@ -585,29 +615,28 @@ struct MapView_Preview: PreviewProvider {
 }
 ```
 
-5.4 实现 `updateUIView(_:context:)` 方法，给 map view 设置坐标，使其在 `Turtle Rock` 上居中。
+5.4 实现 `updateUIView(_:context:)` 方法，给地图视图设置坐标，使其在 `Turtle Rock` 上居中。
 
 > MapView.swift
 
-```
+```swift
 import SwiftUI
 import MapKit
 
-struct MapView : UIViewRepresentable {
-    
-    typealias UIViewType = MKMapView
-    
-    func makeUIView(context: UIViewRepresentableContext<MapView>) -> MKMapView {
-        return MKMapView(frame: .zero)
+struct MapView: UIViewRepresentable {
+    func makeUIView(context: Context) -> MKMapView {
+        MKMapView(frame: .zero)
     }
-    
-    func updateUIView(_ uiView: MKMapView, context: UIViewRepresentableContext<MapView>) {
+
+    //
+    func updateUIView(_ view: MKMapView, context: Context) {
         let coordinate = CLLocationCoordinate2D(
             latitude: 34.011286, longitude: -116.166868)
         let span = MKCoordinateSpan(latitudeDelta: 2.0, longitudeDelta: 2.0)
         let region = MKCoordinateRegion(center: coordinate, span: span)
-        uiView.setRegion(region, animated: true)
+        view.setRegion(region, animated: true)
     }
+    //
 }
 
 struct MapView_Preview: PreviewProvider {
@@ -617,7 +646,7 @@ struct MapView_Preview: PreviewProvider {
 }
 ```
 
-当预览处于 `static mode` 时仅显示 `SwiftUI` view 。因为 `MKMapView` 是一个 `UIView` 的子类，所以需要切换到实时模式才能看到地图。
+当预览处于 `static mode` 时仅显示 `SwiftUI` 视图 。因为 `MKMapView` 是一个 `UIView` 的子类，所以需要切换到实时模式才能看到地图。
 
 5.5 单击 `Live Preview` 可将预览切换为实时模式，有时也会用到 `Try Again` 或 `Resume` 按钮。
 
@@ -625,11 +654,11 @@ struct MapView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/5.5.png)
 
-## 6. 编写详情 View
+## 6. 编写详情视图
 
 现在我们完成了所需的所有组件：名称、地点、圆形图片和地图。
 
-继续使用目前的工具，将这些组件组合起来变成符合最终设计的详情 view。
+继续使用目前的工具，将这些组件组合起来变成符合最终设计的详情视图。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/6.0.png)
 
@@ -637,7 +666,7 @@ struct MapView_Preview: PreviewProvider {
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
@@ -668,11 +697,12 @@ struct ContentView_Preview: PreviewProvider {
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
+        //
         VStack {
             VStack(alignment: .leading) {
                 Text("Turtle Rock")
@@ -687,6 +717,7 @@ struct ContentView: View {
             }
             .padding()
         }
+        //
     }
 }
 
@@ -701,11 +732,11 @@ struct ContentView_Preview: PreviewProvider {
 
 6.3 将自定义的 `MapView` 添加到 `stack` 顶部，使用 `frame(width:height:)` 方法来设置 `MapView` 的大小。
 
-如果仅指定了 `height` 参数，view 会自动调整其内容的宽度。此节中， `MapView` 会展开并填充所有可用空间。
+如果仅指定了 `height` 参数，视图会自动调整其内容的宽度。此节中， `MapView` 会展开并填充所有可用空间。
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
@@ -739,15 +770,15 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/6.3.png)
 
-6.4 单击 `Live Preview` 按钮，在组合 view 中查看渲染的地图。
+6.4 单击 `Live Preview` 按钮，查看渲染的地图。
 
-在此过程中，我们可以继续编辑 view。
+在此过程中，我们可以继续编辑视图。
 
 6.5 将 `CircleImage` 添加到 `stack` 中。
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
@@ -756,7 +787,9 @@ struct ContentView: View {
             MapView()
                 .frame(height: 300)
 
+            //
             CircleImage()
+            //
 
             VStack(alignment: .leading) {
                 Text("Turtle Rock")
@@ -783,13 +816,13 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/6.5.png)
 
-6.6 为了将 `image view` 布局在 `map view` 的顶部，我们需要给图片设置 `-130 points` 的偏移量，并从底部填充 `-130 points` 。
+6.6 为了将图片视图盖在地图视图上面，我们需要给图片设置 -130 点的偏移量，并从底部填充 -130 点。
 
 图片向上移动后，就为文本腾出了空间。
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
@@ -799,8 +832,10 @@ struct ContentView: View {
                 .frame(height: 300)
 
             CircleImage()
+                //
                 .offset(y: -130)
                 .padding(.bottom, -130)
+                //
 
             VStack(alignment: .leading) {
                 Text("Turtle Rock")
@@ -831,7 +866,7 @@ struct ContentView_Preview: PreviewProvider {
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
@@ -857,7 +892,9 @@ struct ContentView: View {
             }
             .padding()
 
+            //
             Spacer()
+            //
         }
     }
 }
@@ -871,18 +908,20 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/1-Creating-and-Combining-Views/Resource/6.7.png)
 
-6.8 最后，为了将地图内容扩展到屏幕的上边缘，需要将 `edgesIgnoringSafeArea(.top)` 添加到 map view 中。
+6.8 最后，为了将地图内容扩展到屏幕的上边缘，需要给地图视图添加 `edgesIgnoringSafeArea(.top)` 修饰符。
 
 > ContentView.swift
 
-```
+```swift
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
         VStack {
             MapView()
+                //
                 .edgesIgnoringSafeArea(.top)
+                //
                 .frame(height: 300)
 
             CircleImage()
