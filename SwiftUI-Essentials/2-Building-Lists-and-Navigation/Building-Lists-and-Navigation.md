@@ -2,30 +2,30 @@
 
 # 构建列表与导航
 
-> 完成了基础的地标详情 view 后，我们需要为用户提供查看完整地标列表，以及查看每个地标详情的方法。
+> 完成了基础的地标详情视图后，我们需要为用户提供查看完整地标列表，以及查看每个地标详情的方法。
 > 
-> 在本文中，我们将会创建可显示任何地标信息的 view ，并动态生成滚动列表，用户可以点按该列表以查看地标的详细视图。另外，我们还将使用 Xcode 的 `canvas` 来显示不同设备的大小，以此来微调 UI。
+> 在本文中，我们将会创建可显示任何地标信息的视图 ，并动态生成滚动列表，用户可以点按该列表以查看地标的详细视图。另外，我们还将使用 Xcode 的画布来显示不同设备的大小，以此来微调 UI。
 > 
 > 下载项目文件并按照以下步骤操作。
 >
 > * 预计完成时间：35 分钟
-> * 初始项目文件：[下载](https://docs-assets.developer.apple.com/published/93fec057db/BuildingListsAndNavigation.zip)
+> * 初始项目文件：[下载](https://docs-assets.developer.apple.com/published/53ef246f2c/BuildingListsAndNavigation.zip)
 
 ## 1. 了解样本数据
 
-在 [上一个教程](https://github.com/WillieWangWei/SwiftUI-Tutorials/wiki/Creating-and-Combining-Views) 中，我们把数据硬编码到了所有自定义 view 中。在本文中，我们来学习如何将数据传递到自定义 view 中并显示。
+在 [上一个教程](https://github.com/WillieWangWei/SwiftUI-Tutorials/wiki/Creating-and-Combining-Views) 中，我们把数据硬编码到了所有自定义视图中。在本文中，我们来学习如何将数据传递到自定义视图中并显示。
 
 下载初始项目并熟悉一下样本数据。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/1.0.png)
 
-1.1 在 `Project navigator` 中，选择 `Models` > `Landmark.swift` 。
+1.1 在项目导航器中，选择 `Models` > `Landmark.swift` 。
 
 `Landmark.swift` 声明了一个 `Landmark` 结构体，用来存储 app 需要显示的所有地标数据，并从 `landmarkData.json` 导入一组地标数据。
 
 > Landmark.swift
 
-```
+```swift
 import SwiftUI
 import CoreLocation
 
@@ -44,14 +44,16 @@ struct Landmark: Hashable, Codable {
             longitude: coordinates.longitude)
     }
 
-    func image(forSize size: Int) -> Image {
-        ImageStore.shared.image(name: imageName, size: size)
-    }
-
     enum Category: String, CaseIterable, Codable, Hashable {
         case featured = "Featured"
         case lakes = "Lakes"
         case rivers = "Rivers"
+    }
+}
+
+extension Landmark {
+    var image: Image {
+        ImageStore.shared.image(name: imageName)
     }
 }
 
@@ -61,13 +63,13 @@ struct Coordinates: Hashable, Codable {
 }
 ```
 
-1.2 在 `Project navigator` 中，选择 `Resources` > `landmarkData.json`。
+1.2 在项目导航器中，选择 `Resources` > `landmarkData.json`。
 
 我们会在本教程的剩余部分以及随后的所有内容中使用此样本数据。
 
 > landmarkData.json
 
-```
+```json
 [
     {
         "name": "Turtle Rock",
@@ -101,11 +103,11 @@ struct Coordinates: Hashable, Codable {
 
 1.3 需要注意的是， [上一个教程](https://github.com/WillieWangWei/SwiftUI-Tutorials/wiki/Creating-and-Combining-Views) 中的 `ContentView` 类型现在更名为 `LandmarkDetail` 。
 
-接下来我们还会创建多个 view 类型。
+接下来我们还会创建多个视图类型。
 
 > LandmarkDetail.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkDetail: View {
@@ -146,13 +148,13 @@ struct LandmarkDetail_Preview: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/1.3.png)
 
-## 2. 创建 Row View
+## 2. 创建行视图
 
-我们在本文中构建的第一个 view 是用于显示每个地标详情的 `row` 。 `row` 将地标数据存储在 `landmark` 属性中，这样一个 `row` 就可以显示任何地标。稍后我们会把多个 `row` 组合成一个地标列表。
+我们在本文中构建的第一个视图是用于显示每个地标详情的行视图。 行视图将地标数据存储在其 `landmark` 属性中，这样一个行视图就可以显示任何地标。稍后我们会把多个行视图组合成一个地标列表。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/2.0.png)
 
-2.1 创建一个新的 `SwiftUI` view，命名为 `LandmarkRow.swift` 。
+2.1 创建一个新的 `SwiftUI` 视图，命名为 `LandmarkRow.swift` 。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/2.1.png)
 
@@ -166,7 +168,7 @@ struct LandmarkDetail_Preview: PreviewProvider {
 
 > LandmarkRow.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkRow: View {
@@ -192,7 +194,7 @@ struct LandmarkRow_Previews: PreviewProvider {
 
 > LandmarkRow.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkRow: View {
@@ -205,29 +207,33 @@ struct LandmarkRow: View {
 
 struct LandmarkRow_Previews: PreviewProvider {
     static var previews: some View {
+        //
         LandmarkRow(landmark: landmarkData[0])
+        //
     }
 }
 ```
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/2.4.png)
 
-恢复预览后，我们就可以构建 `row` 的布局了。
+恢复预览后，我们就可以构建行视图的布局了。
 
-2.5 把现有的 text view 嵌套到一个 `HStack` 中。
+2.5 把现有的文字视图嵌套到一个 `HStack` 中。
 
 > LandmarkRow.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkRow: View {
     var landmark: Landmark
 
     var body: some View {
+        //
         HStack {
             Text("Hello World")
         }
+        //
     }
 }
 
@@ -240,11 +246,11 @@ struct LandmarkRow_Previews: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/2.5.png)
 
-2.6 将 text view 的内容修改成 `landmark.name` 。
+2.6 将文字视图的内容修改成 `landmark.name` 。
 
 > LandmarkRow.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkRow: View {
@@ -252,7 +258,9 @@ struct LandmarkRow: View {
 
     var body: some View {
         HStack {
+            //
             Text(landmark.name)
+            //
         }
     }
 }
@@ -266,11 +274,11 @@ struct LandmarkRow_Previews: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/2.6.png)
 
-2.7 在 text view 前添加一个图片来完成 `row` 。
+2.7 在文字视图前添加一个图片来完成行视图。
 
 > LandmarkRow.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkRow: View {
@@ -278,7 +286,11 @@ struct LandmarkRow: View {
 
     var body: some View {
         HStack {
-            landmark.image(forSize: 50)
+            //
+            landmark.image
+                .resizable()
+                .frame(width: 50, height: 50)
+            //
             Text(landmark.name)
         }
     }
@@ -293,9 +305,9 @@ struct LandmarkRow_Previews: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/2.7.png)
 
-## 3. 自定义 Row 的预览
+## 3. 自定义行视图的预览
 
-Xcode的 `canvas` 会自动识别并显示当前编辑器中符合 `PreviewProvider` 协议的任何类型。 `preview provider` 返回一个或多个 view ，其中包含了用来配置大小和设备的选项。
+Xcode 的画布会自动识别并显示当前编辑器中符合 `PreviewProvider` 协议的任何类型。 `preview provider` 返回一个或多个视图 ，其中包含了用来配置大小和设备的选项。
 
 通过自定义 `preview provider` 的返回值，我们可以让预览来显示需要的内容。
 
@@ -307,7 +319,7 @@ Xcode的 `canvas` 会自动识别并显示当前编辑器中符合 `PreviewProvi
 
 > LandmarkRow.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkRow: View {
@@ -315,7 +327,9 @@ struct LandmarkRow: View {
 
     var body: some View {
         HStack {
-            landmark.image(forSize: 50)
+            landmark.image
+                .resizable()
+                .frame(width: 50, height: 50)
             Text(landmark.name)
         }
     }
@@ -323,18 +337,20 @@ struct LandmarkRow: View {
 
 struct LandmarkRow_Previews: PreviewProvider {
     static var previews: some View {
+        //
         LandmarkRow(landmark: landmarkData[1])
+        //
     }
 }
 ```
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/3.1.png)
 
-3.2 用 `previewLayout(_:)` 方法设置 `row` 在列表中的大概大小。
+3.2 用 `previewLayout(_:)` 修饰符设置行视图在列表中的预览大小。
 
 > LandmarkRow.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkRow: View {
@@ -342,7 +358,9 @@ struct LandmarkRow: View {
 
     var body: some View {
         HStack {
-            landmark.image(forSize: 50)
+            landmark.image
+                .resizable()
+                .frame(width: 50, height: 50)
             Text(landmark.name)
         }
     }
@@ -351,7 +369,9 @@ struct LandmarkRow: View {
 struct LandmarkRow_Previews: PreviewProvider {
     static var previews: some View {
         LandmarkRow(landmark: landmarkData[1])
+            //
             .previewLayout(.fixed(width: 300, height: 70))
+            //
     }
 }
 ```
@@ -360,13 +380,13 @@ struct LandmarkRow_Previews: PreviewProvider {
 
 我们可以在 `preview provider` 中使用 `Group` 来返回多个预览。
 
-3.3 把返回的 `row` 包装到一个 `Group` 中，并且把第一个 `row` 添加回来。
+3.3 把返回的行视图包装到一个 `Group` 中，并且把第一个行视图添加回来。
 
-`Group` 是一个组合 view 的容器。 Xcode 会在 `canvas` 中把 `Group` 的子 view 作为分开的预览渲染出来。
+`Group` 是一个组合视图的容器。 Xcode 会在画布中把 `Group` 的子视图当作各自的预览渲染出来。
 
 > LandmarkRow.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkRow: View {
@@ -374,7 +394,9 @@ struct LandmarkRow: View {
 
     var body: some View {
         HStack {
-            landmark.image(forSize: 50)
+            landmark.image
+                .resizable()
+                .frame(width: 50, height: 50)
             Text(landmark.name)
         }
     }
@@ -382,12 +404,14 @@ struct LandmarkRow: View {
 
 struct LandmarkRow_Previews: PreviewProvider {
     static var previews: some View {
+        //
         Group {
             LandmarkRow(landmark: landmarkData[0])
                 .previewLayout(.fixed(width: 300, height: 70))
             LandmarkRow(landmark: landmarkData[1])
                 .previewLayout(.fixed(width: 300, height: 70))
         }
+        //
     }
 }
 ```
@@ -396,11 +420,11 @@ struct LandmarkRow_Previews: PreviewProvider {
 
 把 `previewLayout(_:)` 的调用移到 `group` 声明的外面来精简代码。
 
-一个 view 的子项会继承 view 的上下文设置，比如这里的预览设置。
+一个视图的子项会继承视图的上下文设置，比如这里的预览设置。
 
 > LandmarkRow.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkRow: View {
@@ -408,7 +432,9 @@ struct LandmarkRow: View {
 
     var body: some View {
         HStack {
-            landmark.image(forSize: 50)
+            landmark.image
+                .resizable()
+                .frame(width: 50, height: 50)
             Text(landmark.name)
         }
     }
@@ -420,40 +446,44 @@ struct LandmarkRow_Previews: PreviewProvider {
             LandmarkRow(landmark: landmarkData[0])
             LandmarkRow(landmark: landmarkData[1])
         }
+        //
         .previewLayout(.fixed(width: 300, height: 70))
+        //
     }
 }
 ```
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/3.4.png)
 
-在 `preview provider` 中编写的代码只会改变 Xcode 在 `canvas` 中的显示。由于 `#if DEBUG` 指令的存在，当 app 发布时，编译器会删除这些代码。
+在 `preview provider` 中编写的代码只会改变 Xcode 在画布中的显示。
 
 ## 4. 创建地标列表
 
-使用 `SwiftUI` 的 `List` 类型可以显示平台特有的列表 view 。列表的元素可以是静态的，就像我们创建的 `stacks` 的子 view 一样；也可以是动态生成的。甚至可以把静态和动态生成的 view 混合在一起。
+使用 `SwiftUI` 的 `List` 类型可以显示平台特有的列表视图。列表的元素可以是静态的，就像我们创建的 `stacks` 的子视图一样；也可以是动态生成的。甚至可以把静态和动态生成的视图混合在一起。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/4.0.png)
 
-4.1 创建一个新的 `SwiftUI` view，命名为 `LandmarkList.swift` 。
+4.1 创建一个新的 `SwiftUI` 视图，命名为 `LandmarkList.swift` 。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/4.1.png)
 
-4.2 把默认的 `Text` view 换成 `List` ，然后传入两个包含头两个地标数据的 `LandmarkRow` 对象，作为 `List` 的子项。
+4.2 把默认的文字视图换成 `List` ，然后传入两个包含头两个地标数据的 `LandmarkRow` 对象，作为 `List` 的子项。
 
 预览会以适合 iOS 样式的列表来显示这两个地标。
 
 > LandmarkList.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkList: View {
     var body: some View {
+        //
         List {
             LandmarkRow(landmark: landmarkData[0])
             LandmarkRow(landmark: landmarkData[1])
         }
+        //
     }
 }
 
@@ -468,26 +498,28 @@ struct LandmarkList_Previews: PreviewProvider {
 
 ## 5. 动态化列表
 
-相比于给 `list` 指定单个元素，我们还可以直接从集合中生成 `row` 。
+相比于给 `list` 指定单个元素，我们还可以直接从集合中生成行视图。
 
-通过传递一个数据集合和一个给每个元素提供 view 的闭包来让 `list` 显示集合的元素。 `list` 通过传递的闭包来把每个集合中的元素转换成子 view 。
+通过传递一个数据集合和一个给每个元素提供视图的闭包来让 `list` 显示集合的元素。 `list` 通过传递的闭包来把每个集合中的元素转换成子视图。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/5.0.png)
 
-5.1 移除现有的两个静态地标 `row` ，然后给 `List` 的初始化方法传递 `landmarkData` 。
+5.1 移除现有的两个静态地标行视图，然后给 `List` 的初始化方法传递 `landmarkData` 。
 
-`list` 使用 `identifiable` 的数据，我们可以使用以下两个方法之一来让数据变成 `identifiable` ：调用 `identified(by:)` 方法，使用 `key path` 属性来唯一标识每个元素，或者让数据类型遵循 `Identifiable` 协议。
+`list` 使用 `identifiable` 的数据，我们可以使用以下两个方法之一来让数据变成 `identifiable` ：使用 `key path` 属性来唯一标识每个元素，或者让数据类型遵循 `Identifiable` 协议。
 
 > LandmarkList.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkList: View {
     var body: some View {
-        List(landmarkData.identified(by: \.id)) { landmark in
+        //
+        List(landmarkData, id: \.id) { landmark in
 
         }
+        //
     }
 }
 
@@ -504,13 +536,15 @@ struct LandmarkList_Previews: PreviewProvider {
 
 > LandmarkList.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkList: View {
     var body: some View {
-        List(landmarkData.identified(by: \.id)) { landmark in
+        List(landmarkData, id: \.id) { landmark in
+            //
             LandmarkRow(landmark: landmark)
+            //
         }
     }
 }
@@ -532,11 +566,13 @@ struct LandmarkList_Previews: PreviewProvider {
 
 > Landmark.swift
 
-```
+```swift
 import SwiftUI
 import CoreLocation
 
+//
 struct Landmark: Hashable, Codable, Identifiable {
+//
     var id: Int
     var name: String
     fileprivate var imageName: String
@@ -551,14 +587,16 @@ struct Landmark: Hashable, Codable, Identifiable {
             longitude: coordinates.longitude)
     }
 
-    func image(forSize size: Int) -> Image {
-        ImageStore.shared.image(name: imageName, size: size)
-    }
-
     enum Category: String, CaseIterable, Codable, Hashable {
         case featured = "Featured"
         case lakes = "Lakes"
         case rivers = "Rivers"
+    }
+}
+
+extension Landmark {
+    var image: Image {
+        ImageStore.shared.image(name: imageName)
     }
 }
 
@@ -570,18 +608,20 @@ struct Coordinates: Hashable, Codable {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/5.3.png)
 
-5.4 切回 `LandmarkList`，删除 `identified(by:)` 的调用。
+5.4 切回 `LandmarkList`，删除 `id` 参数。
 
 从现在开始，我们可以直接使用 `Landmark` 元素的集合。
 
 > LandmarkList.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkList: View {
     var body: some View {
+        //
         List(landmarkData) { landmark in
+        //
             LandmarkRow(landmark: landmark)
         }
     }
@@ -600,7 +640,7 @@ struct LandmarkList_Previews: PreviewProvider {
 
 虽然列表已经能显示了，但是我们还不能通过点击单个地标来查看地标详情页面。
 
-把 `list` 嵌入一个 `NavigationView` 中，并把每个 `row` 嵌套在一个 `NavigationButton` 中来设置到目标 view 的转场，这样 `list` 就具有了导航功能。
+把 `list` 嵌入一个 `NavigationView` 中，并把每个行视图嵌套在一个 `NavigationButton` 中来设置到目标视图的转场，这样 `list` 就具有了导航功能。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/6.0.png)
 
@@ -608,16 +648,18 @@ struct LandmarkList_Previews: PreviewProvider {
 
 > LandmarkList.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkList: View {
     var body: some View {
+        //
         NavigationView {
             List(landmarkData) { landmark in
                 LandmarkRow(landmark: landmark)
             }
         }
+        //
     }
 }
 
@@ -630,11 +672,11 @@ struct LandmarkList_Previews: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/6.1.png)
 
-调用 `navigationBarTitle(_:)` 方法来设置 `list` 显示时导航栏的标题。
+调用 `navigationBarTitle(_:)` 修饰符来设置 `list` 显示时导航栏的标题。
 
 > LandmarkList.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkList: View {
@@ -643,7 +685,9 @@ struct LandmarkList: View {
             List(landmarkData) { landmark in
                 LandmarkRow(landmark: landmark)
             }
+            //
             .navigationBarTitle(Text("Landmarks"))
+            //
         }
     }
 }
@@ -657,20 +701,22 @@ struct LandmarkList_Previews: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/6.2.png)
 
-6.3 在 `list` 的闭包中，把返回的 `row` 包装在一个 `NavigationButton` 中，并把 `LandmarkDetail` view 作为目标。
+6.3 在 `list` 的闭包中，把返回的行视图包装在一个 `NavigationButton` 中，并把 `LandmarkDetail` 视图作为目标。
 
 > LandmarkList.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkList: View {
     var body: some View {
         NavigationView {
             List(landmarkData) { landmark in
-                NavigationButton(destination: LandmarkDetail()) {
+                //
+                NavigationLink(destination: LandmarkDetail()) {
                     LandmarkRow(landmark: landmark)
                 }
+                //
             }
             .navigationBarTitle(Text("Landmarks"))
         }
@@ -690,28 +736,32 @@ struct LandmarkList_Previews: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/6.4.png)
 
-## 7. 给子 View 传递数据
+## 7. 给子视图传递数据
 
-`LandmarkDetail` 现在依然使用硬编码的数据来显示地标。像 `LandmarkRow` 一样，`LandmarkDetail` 类型和它组合的其他 view 都需要一个 `landmark` 属性作为它们的数据源。
+`LandmarkDetail` 现在依然使用硬编码的数据来显示地标。像 `LandmarkRow` 一样，`LandmarkDetail` 类型和它组合的其他视图都需要一个 `landmark` 属性作为它们的数据源。
 
-在开始子 view 的内容时，我们会把 `CircleImage` 、 `MapView` 和 `LandmarkDetail` 的显示从硬编码改为传入的数据。
+在开始子视图的内容时，我们会把 `CircleImage` 、 `MapView` 和 `LandmarkDetail` 的显示从硬编码改为传入的数据。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/7.0.png)
 
 7.1 在 `CircleImage.swif` 中，添加存储属性 `image` 。
 
-这是使用 `SwiftUI` 构建 view 时的常见模式。我们的自定义 view 通常会为特定视图包装和封装一些 `modifiers` 。
+这是使用 `SwiftUI` 构建视图时的常见模式。我们的自定义视图通常会为特定视图包装和封装一些修饰符。
 
 > CircleImage.swift
 
-```
+```swift
 import SwiftUI
 
 struct CircleImage: View {
+    //
     var image: Image
+    //
 
     var body: some View {
+        //
         image
+        //
             .clipShape(Circle())
             .overlay(Circle().stroke(Color.white, lineWidth: 4))
             .shadow(radius: 10)
@@ -729,7 +779,7 @@ struct CircleImage_Preview: PreviewProvider {
 
 > CircleImage.swift
 
-```
+```swift
 import SwiftUI
 
 struct CircleImage: View {
@@ -745,7 +795,9 @@ struct CircleImage: View {
 
 struct CircleImage_Preview: PreviewProvider {
     static var previews: some View {
+        //
         CircleImage(image: Image("turtlerock"))
+        //
     }
 }
 ```
@@ -754,19 +806,22 @@ struct CircleImage_Preview: PreviewProvider {
 
 > MapView.swift
 
-```
+```swift
 import SwiftUI
 import MapKit
 
 struct MapView: UIViewRepresentable {
+    //
     var coordinate: CLLocationCoordinate2D
+    //
 
     func makeUIView(context: Context) -> MKMapView {
         MKMapView(frame: .zero)
     }
 
     func updateUIView(_ view: MKMapView, context: Context) {
-
+        //
+        //
         let span = MKCoordinateSpan(latitudeDelta: 0.02, longitudeDelta: 0.02)
         let region = MKCoordinateRegion(center: coordinate, span: span)
         view.setRegion(region, animated: true)
@@ -784,7 +839,7 @@ struct MapView_Preview: PreviewProvider {
 
 > MapView.swift
 
-```
+```swift
 import SwiftUI
 import MapKit
 
@@ -804,7 +859,9 @@ struct MapView: UIViewRepresentable {
 
 struct MapView_Preview: PreviewProvider {
     static var previews: some View {
+        //
         MapView(coordinate: landmarkData[0].locationCoordinate)
+        //
     }
 }
 ```
@@ -813,11 +870,13 @@ struct MapView_Preview: PreviewProvider {
 
 > LandmarkDetail.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkDetail: View {
+    //
     var landmark: Landmark
+    //
 
     var body: some View {
         VStack {
@@ -858,7 +917,7 @@ struct LandmarkDetail_Preview: PreviewProvider {
 
 > LandmarkDetail.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkDetail: View {
@@ -894,7 +953,9 @@ struct LandmarkDetail: View {
 
 struct LandmarkDetail_Preview: PreviewProvider {
     static var previews: some View {
+        //
         LandmarkDetail(landmark: landmarkData[0])
+        //
     }
 }
 ```
@@ -903,7 +964,7 @@ struct LandmarkDetail_Preview: PreviewProvider {
 
 > LandmarkDetail.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkDetail: View {
@@ -911,22 +972,32 @@ struct LandmarkDetail: View {
 
     var body: some View {
         VStack {
+            //
             MapView(coordinate: landmark.locationCoordinate)
+            //
                 .frame(height: 300)
 
-            CircleImage(image: landmark.image(forSize: 250))
+            //
+            CircleImage(image: landmark.image)
+            //
                 .offset(y: -130)
                 .padding(.bottom, -130)
 
             VStack(alignment: .leading) {
+                //
                 Text(landmark.name)
+                //
                     .font(.title)
 
                 HStack(alignment: .top) {
+                    //
                     Text(landmark.park)
+                    //
                         .font(.subheadline)
                     Spacer()
+                    //
                     Text(landmark.state)
+                    //
                         .font(.subheadline)
                 }
             }
@@ -944,11 +1015,11 @@ struct LandmarkDetail_Preview: PreviewProvider {
 }
 ```
 
-7.8 最后，调用 `navigationBarTitle(_:displayMode:)` 方法，给导航栏添加显示详情 view 时的标题。
+7.8 最后，调用 `navigationBarTitle(_:displayMode:)` 修饰符，给导航栏添加显示详情视图时的标题。
 
 > LandmarkDetail.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkDetail: View {
@@ -959,7 +1030,7 @@ struct LandmarkDetail: View {
             MapView(coordinate: landmark.locationCoordinate)
                 .frame(height: 300)
 
-            CircleImage(image: landmark.image(forSize: 250))
+            CircleImage(image: landmark.image)
                 .offset(y: -130)
                 .padding(.bottom, -130)
 
@@ -979,7 +1050,9 @@ struct LandmarkDetail: View {
 
             Spacer()
         }
+        //
         .navigationBarTitle(Text(landmark.name), displayMode: .inline)
+        //
     }
 }
 
@@ -996,7 +1069,7 @@ struct LandmarkDetail_Preview: PreviewProvider {
 
 > SceneDelegate.swift
 
-```
+```swift
 import UIKit
 import SwiftUI
 
@@ -1009,10 +1082,14 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
 
         // Use a UIHostingController as window root view controller
-        let window = UIWindow(frame: UIScreen.main.bounds)
-        window.rootViewController = UIHostingController(rootView: LandmarkList())
-        self.window = window
-        window.makeKeyAndVisible()
+        if let windowScene = scene as? UIWindowScene {
+            let window = UIWindow(windowScene: windowScene)
+            //
+            window.rootViewController = UIHostingController(rootView: LandmarkList())
+            //
+            self.window = window
+            window.makeKeyAndVisible()
+        }
     }
 
     // ...
@@ -1025,14 +1102,16 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 > LandmarkList.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkList: View {
     var body: some View {
         NavigationView {
             List(landmarkData) { landmark in
-                NavigationButton(destination: LandmarkDetail(landmark: landmark)) {
+                //
+                NavigationLink(destination: LandmarkDetail(landmark: landmark)) {
+                //
                     LandmarkRow(landmark: landmark)
                 }
             }
@@ -1050,13 +1129,13 @@ struct LandmarkList_Previews: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/7.10.png)
 
-7.11 切换到实时预览，可以查看从列表导航到正确的地标详情 view 了。
+7.11 切换到实时预览，可以查看从列表导航到正确的地标详情视图了。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/7.11.png)
 
 ## 8. 动态生成预览
 
-接下来，我们会在 `LandmarkList_Previews` 中添加代码以在不同的设备尺寸上渲染列表。默认情况下，预览会以当前的 `scheme` 中设备的大小进行渲染。我们可以通过调用 `previewDevice(_:)` 方法来改变预览设备。
+接下来，我们会在 `LandmarkList_Previews` 中添加代码以在不同的设备尺寸上渲染列表。默认情况下，预览会以当前的 `scheme` 中设备的大小进行渲染。我们可以通过调用 `previewDevice(_:)` 修饰符来改变预览设备。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/8.0.png)
 
@@ -1066,14 +1145,14 @@ struct LandmarkList_Previews: PreviewProvider {
 
 > LandmarkList.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkList: View {
     var body: some View {
         NavigationView {
             List(landmarkData) { landmark in
-                NavigationButton(destination: LandmarkDetail(landmark: landmark)) {
+                NavigationLink(destination: LandmarkDetail(landmark: landmark)) {
                     LandmarkRow(landmark: landmark)
                 }
             }
@@ -1085,7 +1164,9 @@ struct LandmarkList: View {
 struct LandmarkList_Previews: PreviewProvider {
     static var previews: some View {
         LandmarkList()
+            //
             .previewDevice(PreviewDevice(rawValue: "iPhone SE"))
+            //
     }
 }
 ```
@@ -1098,14 +1179,14 @@ struct LandmarkList_Previews: PreviewProvider {
 
 > LandmarkList.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkList: View {
     var body: some View {
         NavigationView {
             List(landmarkData) { landmark in
-                NavigationButton(destination: LandmarkDetail(landmark: landmark)) {
+                NavigationLink(destination: LandmarkDetail(landmark: landmark)) {
                     LandmarkRow(landmark: landmark)
                 }
             }
@@ -1116,28 +1197,30 @@ struct LandmarkList: View {
 
 struct LandmarkList_Previews: PreviewProvider {
     static var previews: some View {
-        ForEach(["iPhone SE", "iPhone XS Max"].identified(by: \.self)) { deviceName in
+        //
+        ForEach(["iPhone SE", "iPhone XS Max"], id: \.self) { deviceName in
             LandmarkList()
                 .previewDevice(PreviewDevice(rawValue: deviceName))
         }
+        //
     }
 }
 ```
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/8.2.png)
 
-8.3 使用 `previewDisplayName(_:)` 方法把设备名称作为 `labels` 添加到预览中。
+8.3 使用 `previewDisplayName(_:)` 修饰符把设备名称作为 `labels` 添加到预览中。
 
 > LandmarkList.swift
 
-```
+```swift
 import SwiftUI
 
 struct LandmarkList: View {
     var body: some View {
         NavigationView {
             List(landmarkData) { landmark in
-                NavigationButton(destination: LandmarkDetail(landmark: landmark)) {
+                NavigationLink(destination: LandmarkDetail(landmark: landmark)) {
                     LandmarkRow(landmark: landmark)
                 }
             }
@@ -1148,10 +1231,12 @@ struct LandmarkList: View {
 
 struct LandmarkList_Previews: PreviewProvider {
     static var previews: some View {
-        ForEach(["iPhone SE", "iPhone XS Max"].identified(by: \.self)) { deviceName in
+        ForEach(["iPhone SE", "iPhone XS Max"], id: \.self) { deviceName in
             LandmarkList()
                 .previewDevice(PreviewDevice(rawValue: deviceName))
+                //
                 .previewDisplayName(deviceName)
+                //
         }
     }
 }
@@ -1159,6 +1244,6 @@ struct LandmarkList_Previews: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/8.3.png)
 
-8.4 我们可以在 `canvas` 中体验不同的设备，对比它们在渲染 `view` 时的差异。
+8.4 我们可以在画布中体验不同的设备，对比它们在渲染视图时的差异。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/SwiftUI-Essentials/2-Building-Lists-and-Navigation/Resource/8.4.png)
