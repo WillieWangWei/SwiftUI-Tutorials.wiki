@@ -1,19 +1,19 @@
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/0.0.png)
 
-# 动画 View 与转场
+# 动画视图与转场
 
-> 使用 `SwiftUI` 时，无论用作何处，我们都可以单独为 view 添加动画，或者对 view 的状态进行动画处理。 `SwiftUI` 为我们处理所有动画的组合、重叠和中断的复杂性。
+> 使用 `SwiftUI` 时，无论用作何处，我们都可以单独为视图添加动画，或者对视图的状态添加动画。 `SwiftUI` 为我们处理所有动画的组合、重叠和中断的复杂性。
 >
-> 在本文中，我们会给包含图表的 view 设置动画，跟踪用户在使用 `Landmarks` app 时行为。我们会看到通过使用 `animation(_:)` 方法为 view 设置动画是多么简单。
+> 在本文中，我们会给包含图表的视图设置动画，跟踪用户在使用 `Landmarks` app 时行为。我们会看到通过使用 `animation(_:)` 修饰符为视图设置动画是多么简单。
 > 
 > 下载项目文件并按照以下步骤操作，也可以打开已完成的项目自行浏览代码。
 >
 > * 预计完成时间：20 分钟
-> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/21618cac9f/AnimatingViewsAndTransitions.zip)
+> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/7e20c94c6c/AnimatingViewsAndTransitions.zip)
 
-## 1. 给单个 View 添加动画
+## 1. 给单个视图添加动画
 
-当我们在一个 view 上使用 `animation(_:)` 方法时， `SwiftUI` 会动态的修改这个 view 的可动画属性。一个 view 的颜色、透明度、旋转、大小以及其他属性都是可动画的。
+当我们在一个视图上使用 `animation(_:)` 修饰符时， `SwiftUI` 会动态的修改这个视图的可动画属性。一个视图的颜色、透明度、旋转、大小以及其他属性都是可动画的。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/1.0.png)
 
@@ -23,11 +23,11 @@
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/1.1.gif)
 
-1.2 添加 `animation(.basic())` 方法来打开按钮的旋转动画。
+1.2 添加 `animation(.basic())` 修饰符来设置按钮的旋转动画。
 
 > HikeView.swift
 
-```
+```swift
 import SwiftUI
 
 struct HikeView: View {
@@ -55,7 +55,9 @@ struct HikeView: View {
                         .imageScale(.large)
                         .rotationEffect(.degrees(showDetail ? 90 : 0))
                         .padding()
-                        .animation(.basic())
+                        //
+                        .animation(.easeInOut())
+                        //
                 }
             }
 
@@ -71,11 +73,11 @@ struct HikeView: View {
 
 1.3 添加一个在图表显示时让按钮变大的动画。
 
-`animation(_:)` 会作用于 view 所包装的所有可动画的修改。
+`animation(_:)` 会作用于视图所包装的所有可动画的修改。
 
 > HikeView.swift
 
-```
+```swift
 import SwiftUI
 
 struct HikeView: View {
@@ -102,9 +104,11 @@ struct HikeView: View {
                     Image(systemName: "chevron.right.circle")
                         .imageScale(.large)
                         .rotationEffect(.degrees(showDetail ? 90 : 0))
+                        //
                         .scaleEffect(showDetail ? 1.5 : 1)
+                        //
                         .padding()
-                        .animation(.basic())
+                        .animation(.easeInOut())
                 }
             }
 
@@ -118,13 +122,13 @@ struct HikeView: View {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/1.3.png)
 
-1.4 把动画类型从 `.basic()` 改成 `.spring()` 。
+1.4 把动画类型从 `basic()` 改成 `spring()` 。
 
 `SwiftUI` 包含带有预设或自定义缓动的基本动画，以及弹性和流体动画。我们可以调整动画的速度、在动画开始之前设置延迟，或指定动画的重复。
 
 > HikeView.swift
 
-```
+```swift
 import SwiftUI
 
 struct HikeView: View {
@@ -153,7 +157,9 @@ struct HikeView: View {
                         .rotationEffect(.degrees(showDetail ? 90 : 0))
                         .scaleEffect(showDetail ? 1.5 : 1)
                         .padding()
+                        //
                         .animation(.spring())
+                        //
                 }
             }
 
@@ -167,13 +173,13 @@ struct HikeView: View {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/1.4.png)
 
-尝试在 `scaleEffect` 方法上方添加另一个动画方法来关闭旋转动画。
+1.5 试着在 `scaleEffect` 方法上方添加另一个动画方法来关闭旋转动画。
 
 围绕 `SwiftUI` 尝试结合不同的动画效果，看看都有哪些效果。
 
 > HikeView.swift
 
-```
+```swift
 import SwiftUI
 
 struct HikeView: View {
@@ -200,7 +206,9 @@ struct HikeView: View {
                     Image(systemName: "chevron.right.circle")
                         .imageScale(.large)
                         .rotationEffect(.degrees(showDetail ? 90 : 0))
+                        //
                         .animation(nil)
+                        //
                         .scaleEffect(showDetail ? 1.5 : 1)
                         .padding()
                         .animation(.spring())
@@ -217,11 +225,11 @@ struct HikeView: View {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/1.5.png)
 
-1.6 在继续下一节前，删除两个 `animation(_:)` 方法。
+1.6 在继续下一节前，删除两个 `animation(_:)` 修饰符。
 
 > HikeView.swift
 
-```
+```swift
 import SwiftUI
 
 struct HikeView: View {
@@ -248,10 +256,12 @@ struct HikeView: View {
                     Image(systemName: "chevron.right.circle")
                         .imageScale(.large)
                         .rotationEffect(.degrees(showDetail ? 90 : 0))
-
+                        //
+                        //
                         .scaleEffect(showDetail ? 1.5 : 1)
                         .padding()
-
+                        //
+                        //
                 }
             }
 
@@ -267,7 +277,7 @@ struct HikeView: View {
 
 ## 2. 将状态的改变动画化
 
-现在我们已经学会如果给单个 view 添加动画，是时候给状态的值的改变添加动画了。
+现在我们已经学会如何给单个视图添加动画，是时候给状态的值的改变添加动画了。
 
 这一节，我们会给用户点击按钮并切换 `showDetail` 状态属性时发生的所有更改添加动画。
 
@@ -275,11 +285,11 @@ struct HikeView: View {
 
 2.1 将 `showDetail.toggle()` 的调用包装到 `withAnimation` 函数中。
 
-受 `showDetail` 属性影响的公开按钮和 `HikeDetail` view 现在就都有了动画过渡。
+受 `showDetail` 属性影响的按钮和 `HikeDetail` 视图现在就都有了动画过渡。
 
 > HikeView.swift
 
-```
+```swift
 import SwiftUI
 
 struct HikeView: View {
@@ -301,7 +311,9 @@ struct HikeView: View {
                 Spacer()
 
                 Button(action: {
+                    //
                     withAnimation {
+                    //
                         self.showDetail.toggle()
                     }
                 }) {
@@ -327,11 +339,11 @@ struct HikeView: View {
 
 2.2 给 `withAnimation` 方法传递一个 4 秒的基础动画。
 
-我们可以传递相同类型的动画给 `animation(_:)` 的 `withAnimation` 函数。
+我们可以传递相同类型的动画给 `animation(_:)` 修饰符的 `withAnimation` 函数。
 
 > HikeView.swift
 
-```
+```swift
 import SwiftUI
 
 struct HikeView: View {
@@ -353,7 +365,9 @@ struct HikeView: View {
                 Spacer()
 
                 Button(action: {
-                    withAnimation(.basic(duration: 4)) {
+                    //
+                    withAnimation(.easeInOut(duration: 4)) {
+                    //
                         self.showDetail.toggle()
                     }
                 }) {
@@ -375,7 +389,7 @@ struct HikeView: View {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/2.2.png)
 
-2.3 尝试在动画期间打开和关闭图表 view 。
+2.3 尝试在动画期间打开和关闭图表视图。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/2.3.gif)
 
@@ -383,7 +397,7 @@ struct HikeView: View {
 
 > HikeView.swift
 
-```
+```swift
 import SwiftUI
 
 struct HikeView: View {
@@ -405,7 +419,9 @@ struct HikeView: View {
                 Spacer()
 
                 Button(action: {
+                    //
                     withAnimation {
+                    //
                         self.showDetail.toggle()
                     }
                 }) {
@@ -427,19 +443,19 @@ struct HikeView: View {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/2.4.png)
 
-## 3. 自定义 View 的转场
+## 3. 自定义视图的转场
 
-默认情况下，view 通过淡入和淡出过渡到屏幕上和屏幕外。我们可以使用 `transition(_:)` 方法来自定义转场。
+默认情况下，视图通过淡入和淡出过渡到屏幕上和屏幕外。我们可以使用 `transition(_:)` 修饰符来自定义转场。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/3.0.gif)
 
-3.1 给满足条件时显示的 `HikeView` 添加一个 `transition(_:)` 方法。
+3.1 给满足条件时显示的 `HikeView` 添加一个 `transition(_:)` 修饰符。
 
 现在图标会滑动显示和消失。
 
 > HikeView.swift
 
-```
+```swift
 import SwiftUI
 
 struct HikeView: View {
@@ -475,7 +491,9 @@ struct HikeView: View {
 
             if showDetail {
                 HikeDetail(hike: hike)
+                    //
                     .transition(.slide)
+                    //
             }
         }
     }
@@ -486,18 +504,20 @@ struct HikeView: View {
 
 3.2 将转场提取为 `AnyTransition` 的静态属性。
 
-这可以在您展开自定义转场时保持代码清晰。对于自定义转场，我们可以使用与 `SwiftUI` 所用相同的 `.` 符号。
+这可以在展开自定义转场时保持代码清晰。对于自定义转场，我们可以使用与 `SwiftUI` 所用相同的 `.` 符号。
 
 > HikeView.swift
 
-```
+```swift
 import SwiftUI
 
+//
 extension AnyTransition {
     static var moveAndFade: AnyTransition {
         AnyTransition.slide
     }
 }
+//
 
 struct HikeView: View {
     var hike: Hike
@@ -532,7 +552,9 @@ struct HikeView: View {
 
             if showDetail {
                 HikeDetail(hike: hike)
+                    //
                     .transition(.moveAndFade)
+                    //
             }
         }
     }
@@ -545,12 +567,14 @@ struct HikeView: View {
 
 > HikeView.swift
 
-```
+```swift
 import SwiftUI
 
 extension AnyTransition {
     static var moveAndFade: AnyTransition {
+        //
         AnyTransition.move(edge: .trailing)
+        //
     }
 }
 
@@ -596,20 +620,22 @@ struct HikeView: View {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/3.3.png)
 
-3.4 使用 `asymmetric(insertion:removal:)` 方法来给 view 显示和消失时提供不同的转场。
+3.4 使用 `asymmetric(insertion:removal:)` 修饰符来给视图显示和消失时提供不同的转场。
 
 > HikeView.swift
 
-```
+```swift
 import SwiftUI
 
 extension AnyTransition {
     static var moveAndFade: AnyTransition {
+        //
         let insertion = AnyTransition.move(edge: .trailing)
             .combined(with: .opacity)
-        let removal = AnyTransition.scale()
+        let removal = AnyTransition.scale
             .combined(with: .opacity)
         return .asymmetric(insertion: insertion, removal: removal)
+        //
     }
 }
 
@@ -657,48 +683,51 @@ struct HikeView: View {
 
 ## 4. 给复杂的效果组合动画
 
-单击条形下方的按钮时，图形会在三组不同的数据之间切换。在本节中，我们将使用组合动画为构成图形的 `Capsule` 提供动态、波动的转场。
+单击条形下方的按钮时，图形会在三组不同的数据之间切换。在本节中，我们将使用组合动画为构成图形的胶囊提供动态、波动的转场。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/4.0.png)
 
-4.1 把 `showDetail` 的默认值改成 `true` ，并把 `HikeView` 的预览固定在 `canvas` 中，
+4.1 把 `showDetail` 的默认值改成 `true` ，并把 `HikeView` 的预览固定在画布中。
 
 这让我们在其他文件中制作动画时依然能在上下文中看到图表。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/4.1.png)
 
-4.2 在 `GraphCapsule.swift` 中，添加一个新的计算动画属性，并将其应用于 `Capsule` 的 `shape` 。
+4.2 在 `GraphCapsule.swift` 中，添加一个新的计算动画属性，并将其应用于胶囊的形状上。
 
 > GraphCapsule.swift
 
-```
+```swift
 import SwiftUI
 
 struct GraphCapsule: View {
     var index: Int
-    var height: Length
+    var height: CGFloat
     var range: Range<Double>
     var overallRange: Range<Double>
 
-    var heightRatio: Length {
-        max(Length(magnitude(of: range) / magnitude(of: overallRange)), 0.15)
+    var heightRatio: CGFloat {
+        max(CGFloat(magnitude(of: range) / magnitude(of: overallRange)), 0.15)
     }
 
-    var offsetRatio: Length {
-        Length((range.lowerBound - overallRange.lowerBound) / magnitude(of: overallRange))
+    var offsetRatio: CGFloat {
+        CGFloat((range.lowerBound - overallRange.lowerBound) / magnitude(of: overallRange))
     }
 
+    //
     var animation: Animation {
         Animation.default
     }
+    //
 
     var body: some View {
         Capsule()
             .fill(Color.gray)
             .frame(height: height * heightRatio, alignment: .bottom)
             .offset(x: 0, y: height * -offsetRatio)
+            //
             .animation(animation)
-        )
+            //
     }
 }
 ```
@@ -709,25 +738,27 @@ struct GraphCapsule: View {
 
 > GraphCapsule.swift
 
-```
+```swift
 import SwiftUI
 
 struct GraphCapsule: View {
     var index: Int
-    var height: Length
+    var height: CGFloat
     var range: Range<Double>
     var overallRange: Range<Double>
 
-    var heightRatio: Length {
-        max(Length(magnitude(of: range) / magnitude(of: overallRange)), 0.15)
+    var heightRatio: CGFloat {
+        max(CGFloat(magnitude(of: range) / magnitude(of: overallRange)), 0.15)
     }
 
-    var offsetRatio: Length {
-        Length((range.lowerBound - overallRange.lowerBound) / magnitude(of: overallRange))
+    var offsetRatio: CGFloat {
+        CGFloat((range.lowerBound - overallRange.lowerBound) / magnitude(of: overallRange))
     }
 
     var animation: Animation {
-        Animation.spring(initialVelocity: 5)
+        //
+        Animation.spring(dampingFraction: 0.5)
+        //
     }
 
     var body: some View {
@@ -736,7 +767,6 @@ struct GraphCapsule: View {
             .frame(height: height * heightRatio, alignment: .bottom)
             .offset(x: 0, y: height * -offsetRatio)
             .animation(animation)
-        )
     }
 }
 ```
@@ -747,26 +777,28 @@ struct GraphCapsule: View {
 
 > GraphCapsule.swift
 
-```
+```swift
 import SwiftUI
 
 struct GraphCapsule: View {
     var index: Int
-    var height: Length
+    var height: CGFloat
     var range: Range<Double>
     var overallRange: Range<Double>
 
-    var heightRatio: Length {
-        max(Length(magnitude(of: range) / magnitude(of: overallRange)), 0.15)
+    var heightRatio: CGFloat {
+        max(CGFloat(magnitude(of: range) / magnitude(of: overallRange)), 0.15)
     }
 
-    var offsetRatio: Length {
-        Length((range.lowerBound - overallRange.lowerBound) / magnitude(of: overallRange))
+    var offsetRatio: CGFloat {
+        CGFloat((range.lowerBound - overallRange.lowerBound) / magnitude(of: overallRange))
     }
 
     var animation: Animation {
-        Animation.spring(initialVelocity: 5)
+        Animation.spring(dampingFraction: 0.5)
+            //
             .speed(2)
+            //
     }
 
     var body: some View {
@@ -775,38 +807,39 @@ struct GraphCapsule: View {
             .frame(height: height * heightRatio, alignment: .bottom)
             .offset(x: 0, y: height * -offsetRatio)
             .animation(animation)
-        )
     }
 }
 ```
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/4.4.png)
 
-4.5 根据 `Capsule` 在图表上的位置为每个动画添加延迟。
+4.5 根据 胶囊在图表上的位置为每个动画添加延迟。
 
 > GraphCapsule.swift
 
-```
+```swift
 import SwiftUI
 
 struct GraphCapsule: View {
     var index: Int
-    var height: Length
+    var height: CGFloat
     var range: Range<Double>
     var overallRange: Range<Double>
 
-    var heightRatio: Length {
-        max(Length(magnitude(of: range) / magnitude(of: overallRange)), 0.15)
+    var heightRatio: CGFloat {
+        max(CGFloat(magnitude(of: range) / magnitude(of: overallRange)), 0.15)
     }
 
-    var offsetRatio: Length {
-        Length((range.lowerBound - overallRange.lowerBound) / magnitude(of: overallRange))
+    var offsetRatio: CGFloat {
+        CGFloat((range.lowerBound - overallRange.lowerBound) / magnitude(of: overallRange))
     }
 
     var animation: Animation {
-        Animation.spring(initialVelocity: 5)
+        Animation.spring(dampingFraction: 0.5)
             .speed(2)
+            //
             .delay(0.03 * Double(index))
+            //
     }
 
     var body: some View {
@@ -815,13 +848,12 @@ struct GraphCapsule: View {
             .frame(height: height * heightRatio, alignment: .bottom)
             .offset(x: 0, y: height * -offsetRatio)
             .animation(animation)
-        )
     }
 }
 ```
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/4.5.png)
 
-4.6 观察自定义动画在图表之间转场时是如何营造波纹效果的。
+4.6 观察自定义动画在图表之间转场时是如何营造波动效果的。
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Drawing-and-Animation/2-Animating-Views-and-Transitions/Resource/4.6.gif)
