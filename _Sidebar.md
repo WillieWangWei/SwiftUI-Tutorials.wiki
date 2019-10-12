@@ -12,4 +12,4 @@
 * [使用 UI 控件](./Working-with-UI-Controls)
 
 ## 框架综合
-* [UIKit 接口](./Interfacing-with-UIKit)
+* [与 UIKit 协作](./Interfacing-with-UIKit)
