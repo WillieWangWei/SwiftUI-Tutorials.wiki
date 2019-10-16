@@ -114,7 +114,7 @@ struct WatchLandmarkDetail_Previews: PreviewProvider {
 
 在上一步添加属性后，你会在 Xcode 中得到一个缺少参数的错误。为了修复这个错误，你需要二选一：提供属性的默认值，或传递参数来设置视图的属性。
 
-3.3 中预览中，创建一个用户数据的实例，然后用它给 `WatchLandmarkView` 结构体的初始化传递一个地标对象。另外还需要将这个用户数据设置成视图的环境对象。
+3.3 在预览中，创建一个用户数据的实例，然后用它给 `WatchLandmarkView` 结构体的初始化传递一个地标对象。另外还需要将这个用户数据设置成视图的环境对象。
 
 > WatchLandmarkDetail.swift
 
