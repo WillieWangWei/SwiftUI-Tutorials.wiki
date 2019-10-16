@@ -81,7 +81,7 @@ Whenever possible, create an independent watchOS app. Independent watchOS apps d
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/2-Creating-a-watchOS-App/Resource/3.1.png)
 
-3.2 给 `WatchLandmarkDetail` 结构体添加 `userData` , `landmark` ,和 `landmarkIndex` 属性。
+3.2 给 `WatchLandmarkDetail` 结构体添加 `userData` ， `landmark` 和 `landmarkIndex` 属性。
 
 这些和你在 [处理用户输入](https://github.com/WillieWangWei/SwiftUI-Tutorials/wiki/Handling-User-Input) 中添加到 `LandmarkDetail` 结构体中的属性是一样的。
 
@@ -1402,15 +1402,15 @@ class NotificationController: WKUserNotificationHostingController<NotificationVi
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/2-Creating-a-watchOS-App/Resource/7.7.png)
 
-配置测试负载来使用 `LandmarkNear` 分类，并传递通知控制器期望的数据。
+配置测试载荷来使用 `LandmarkNear` 分类，并传递通知控制器期望的数据。
 
-7.8 选择 `PushNotificationPayload.apns` 文件，然后更新 `title` ， `body` ， `category` 和 `landmarkIndex` 属性。确认将分类设置成了 `LandmarkNear` 。另外，删除在教程中任何没有用到的键，比如 `subtitle ` ， `WatchKit Simulator Actions` ，以及自定义键。
+7.8 选择 `PushNotificationPayload.apns` 文件，然后更新 `title` ， `body` ， `category` 和 `landmarkIndex` 属性。确认将分类设置成了 `LandmarkNear` 。另外，删除在教程中任何没有用到的键，比如 `subtitle ` ， `WatchKit Simulator Actions` ，以及 `customKey` 。
 
-负载文件会模拟从服务发来的远程通知数据。
+载荷文件会模拟从服务发来的远程通知数据。
 
 > PushNotificationPayload.apns
 
-```json
+```
 {
     "aps": {
         "alert": {
