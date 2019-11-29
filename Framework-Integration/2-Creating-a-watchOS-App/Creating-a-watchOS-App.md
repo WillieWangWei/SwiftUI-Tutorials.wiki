@@ -9,7 +9,7 @@
 > 下载项目文件并按照以下步骤操作，也可以打开已完成的项目自行浏览代码。
 > 
 > * 预计完成时间：25 分钟
-> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/275e8f3fdb/CreatingAwatchOSApp.zip)
+> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/2165a283e4/CreatingAwatchOSApp.zip)
 
 ## 1. 添加一个 watchOS Target
 
