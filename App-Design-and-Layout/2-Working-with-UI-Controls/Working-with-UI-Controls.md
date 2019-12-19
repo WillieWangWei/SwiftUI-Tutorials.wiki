@@ -7,7 +7,7 @@
 > 我们将使用多种常用的 UI 控件来处理数据，并在用户保存修改时更新 `Landmarks` 模型。
 >
 > * 预计完成时间：25 分钟
-> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/9b7e314dba/WorkingWithUIControls.zip)
+> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/3e0f705fd5/WorkingWithUIControls.zip)
 
 ## 1. 显示用户简介
 
