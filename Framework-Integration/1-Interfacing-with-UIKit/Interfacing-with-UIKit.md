@@ -7,7 +7,7 @@
 > 本文将展示如何把地标从主屏幕中转换到包装 `UIPageViewController` 和 `UIPageControl` 的实例中去。我们将使用 `UIPageViewController` 显示 `SwiftUI` 视图的轮播，并使用状态变量和绑定来协调整个 UI 中的数据更新。
 >
 > * 预计完成时间：25 分钟
-> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/189399d05e/InterfacingWithUIKit.zip)
+> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/1d44d3a9d3/InterfacingWithUIKit.zip)
 
 ## 1. 创建表示 UIPageViewController 的视图
 
