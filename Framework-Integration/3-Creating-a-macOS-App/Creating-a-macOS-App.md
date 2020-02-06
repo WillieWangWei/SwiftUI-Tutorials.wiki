@@ -1,4 +1,4 @@
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/0.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/0.0.png)
 
 # 创建 macOS App
 
@@ -15,29 +15,29 @@
 
 首先要给项目添加一个 macOS target。用 Xcode 给 macOS app 添加新的目录和一组初始文件，以及构建和运行该应用程序需要的 scheme。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/1.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/1.0.png)
 
 1.1 选择 `File` > `New` > `Target`。出现模版选单后，选择 macOS 栏目，选中 `App` 模版然后点击 `Next` 。
 
 这个模版会添加一个新的 macOS app target 到项目中。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/1.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/1.1.png)
 
 1.2 在选单中，Product Name 输入 `MacLandmarks` 。把 Language 设置成 `Swift` ，把 User Interface 设置成 `SwiftUI` ，然后点击 `Finish` 。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/1.2.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/1.2.png)
 
 1.3 将 scheme 设置成 `MacLandmarks` > `My Mac` 。
 
 将 scheme 设置成 `My Mac` 之后，你就可以预览、构建和运行这个 macOS app 了。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/1.3.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/1.3.png)
 
 接下来要构建的 app 依赖于低版本的 macOS 所不具备的某些功能，因此你需要更改 Deployment Target。
 
 1.4 在项目导航栏中，选择顶部的 Xcode 项目，选择 target 下面的 `MacLandmarks` ，然后将 Deployment Target 设置成 `10.15.3` 。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/1.4.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/1.4.png)
 
 1.5 在 `MacLandmarks` 目录中，选中 `ContentView.swift` ，打开 Canvas，然后点击 `Resume` 来观察预览。
 
@@ -63,25 +63,25 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/1.5.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/1.5.png)
 
 ## 2. 共享数据和资源
 
 接下来，我们会从 iOS app 中重用模型和资源文件，并在 macOS target 中共享。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/2.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/2.0.png)
 
 2.1 在项目导航中，打开 Landmarks 目录并选中 `Models` 和 `Resources` 中所有的文件。
 
 `landmarkData.json` 文件包含在这个教程的初始项目中，它给每个 landmark 包含一个新的描述字段，这在以前的教程中是没有的。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/2.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/2.1.png)
 
 2.2 在文件检查器中，将刚才选中文件的 Target Membership 设置成 `MacLandmarks` 。
 
 在构建视图时，app 需要访问这些共享资源。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/2.2.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/2.2.png)
 
 为了使用新的描述字段，我们需要给 Landmark 结构体添加一个新的对应字段。
 
@@ -148,7 +148,7 @@ struct Coordinates: Hashable, Codable {
 
 首先，为 macOS 定义列表的单行的布局。该行包含 landmark 的名称、它的位置、一个图片以及表示这个 landmark 是否被收藏的可选标记。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/3.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/3.0.png)
 
 3.1 给 `MacLandmarks` 目录添加一个新的 SwiftUI 视图，起名叫做 `LandmarkRow.swift` 。
 
@@ -172,7 +172,7 @@ struct LandmarkRow_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/3.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/3.1.png)
 
 3.2 给 `LandmarkRow` 结构体添加一个 `landmark` 属性，然后给 preview provider 添加一个 `landmark` 用来显示。
 
@@ -227,7 +227,7 @@ struct LandmarkRow_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/3.3.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/3.3.png)
 
 3.4 添加关于 landmark 的文字，然后组合到一个竖直 stack 中。
 
@@ -272,7 +272,7 @@ struct LandmarkRow_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/3.4.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/3.4.png)
 
 3.5 给视图添加一个收藏指示器，然后通过一个 `spacer` 和已有的内容隔开。
 
@@ -329,11 +329,11 @@ struct LandmarkRow_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/3.5.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/3.5.png)
 
 3.6 在下载的项目资源目录中，把 `star-filled.pdf` 和 `star-empty.pdf` 文件拖拽到 Mac app 的资源文件夹中。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/3.6.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/3.6.png)
 
 3.7 给行视图的内容添加一个竖直 padding，用来显示一个星星并填充黄色来表示收藏。
 
@@ -389,13 +389,13 @@ struct LandmarkRow_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/3.7.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/3.7.png)
 
 ## 4. 将行视图组合到列表中
 
 通过使用上一步定义的行视图，我们可以创建一个列表来给用户展示所有的已知 landmark。当 `UserData` 中的 `showFavoritesOnly` 属性为 `true` 时，我们限制只显示被收藏的 landmark。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/4.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/4.0.png)
 
 4.1 在构建中添加一个新的 SwiftUI 视图，起名为 `LandmarkList.swift` 。
 
@@ -418,7 +418,7 @@ struct LandmarkList_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/4.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/4.1.png)
 
 4.2 添加一个 `userData` 属性作为 environment object，然后更新 preview provider。
 
@@ -474,7 +474,7 @@ struct LandmarkList_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/4.3.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/4.3.png)
 
 4.4 为了让行视图可选中，我们需要为列表提供一个可选的选中 landmark 的 binding，并用 landmark 来标记它。
 
@@ -506,7 +506,7 @@ struct LandmarkList_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/4.4.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/4.4.png)
 
 4.5 根据 `showFavoritesOnly` 属性的状态，以及收藏 landmark 的状态的组合来限制行视图的创建。
 
@@ -546,7 +546,7 @@ struct LandmarkList_Previews: PreviewProvider {
 
 为了让用户快速缩小自己收藏的 landmark 列表的范围，我们会添加一个 `Picker` 来创建一个弹出按钮，用户可以根据自己设置的任何分类来过滤自己的收藏。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/5.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/5.0.png)
 
 5.1 给构建添加一个新的 SwiftUI 视图，起名 `Filter.swift` 。
 
@@ -569,7 +569,7 @@ struct Filter_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/5.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/5.1.png)
 
 5.2 添加一个 `userData` 属性作为 environment object，然后更新 preview provider。
 
@@ -626,7 +626,7 @@ struct Filter_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/5.3.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/5.3.png)
 
 我们可以使用 landmark 分类信息来定义其他过滤。
 
@@ -890,7 +890,7 @@ struct FilterType: CaseIterable, Hashable, Identifiable {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/5.8.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/5.8.png)
 
 5.9 返回上一节中的列表视图，添加一个 `FilterType` 的 binding。
 
@@ -971,7 +971,7 @@ struct LandmarkList_Previews: PreviewProvider {
 
 创建一个组合了过过滤器和列表的主视图。将 landmark 选项绑定到主视图的父视图的同时，为过滤器提供新的状态信息。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/6.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/6.0.png)
 
 6.1 在项目中创建一个新的 SwiftUI 视图，起名 `NavigationMaster.swift` 。
 
@@ -994,7 +994,7 @@ struct NavigationMaster_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/6.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/6.1.png)
 
 6.2 声明过滤器的状态。
 
@@ -1082,7 +1082,7 @@ struct NavigationMaster_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/6.4.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/6.4.png)
 
 6.5 给选中的 landmark 添加一个 binding。
 
@@ -1152,7 +1152,7 @@ struct NavigationMaster_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/6.6.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/6.6.png)
 
 6.7 约束导航视图的宽度，防止用户让它过宽或过窄。
 
@@ -1190,21 +1190,21 @@ struct NavigationMaster_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/6.7.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/6.7.png)
 
 ## 7. 准备重用的 `CircleImage` 
 
 有时我们仅需进行少量修改就能跨平台共享视图。在为 macOS 构建 landmark 详细视图时，我们会重用为 iOS 创建的 `CircleImage` 。为了满足 macOS 的不同布局要求，我们会添加一个参数来控制阴影半径。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/7.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/7.0.png)
 
 7.1 在项目导航中，选择 `Landmarks` > `Supporting Views` ，然后选中 `CircleImage.swift` 文件。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/7.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/7.1.png)
 
 7.2 把 `CircleImage.swift` 文件添加到 `MacLandmarks` target 中。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/7.2.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/7.2.png)
 
 7.3 中 `CircleImage.swift` 中，修改结构体，添加一个新的阴影半径参数。
 
@@ -1238,17 +1238,17 @@ struct CircleImage_Previews: PreviewProvider {
 
 和圆形视图一样，我们会在 macOS 上重用 `MapView` 。但是， `MapView` 需要更大量的更新，因为它对 `MapKit` 的使用依赖于集成 `UIKit` 框架，在 macOS 中使用 `MapKit` 则需要集成 `AppKit` 框架。因此我们会添加一个编译时指令，为给定 target 提供正确的集成。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/8.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/8.0.png)
 
 8.1 在项目导航中，选择 `Landmarks` > `Supporting Views` ，然后选中 `MapView.swift` 文件。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/8.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/8.1.png)
 
 8.2 将 `MapView.swift` 文件添加到 `MacLandmarks` target 中。
 
 此时 Xcode 会报错，因为地图视图使用了 `UIViewRepresentable` ，但它在 macOS SDK 中不支持。在下面但几步中，我们会在合适的时候使用 `NSViewRepresentable` 来展开这个视图。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/8.2.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/8.2.png)
 
 8.3 插入可创建平台特定行为区域的编译指令。
 
@@ -1393,7 +1393,7 @@ struct MapView_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/8.5.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/8.5.png)
 
 ## 9. 构建详情视图
 
@@ -1401,7 +1401,7 @@ struct MapView_Previews: PreviewProvider {
 
 我们会裁剪详情视图来适配 macOS，并且重用一些前两节准备的视图。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/9.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/9.0.png)
 
 9.1 给项目添加一个新的视图，叫做 `NavigationDetail.swift` ，并给它添加一个 `landmark` 属性。
 
@@ -1427,7 +1427,7 @@ struct NavigationDetail_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/9.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/9.1.png)
 
 9.2 创建一个包含竖直 stack 的滚动视图，同时又包含一个水平 stack，用于显示 `CircleImage` 和有关 landmark 的文本。
 
@@ -1470,7 +1470,7 @@ struct NavigationDetail_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/9.2.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/9.2.png)
 
 尽管跨平台重用视图很方便，但我们仍需要自定义 `CircleImage` 视图来适配此布局。
 
@@ -1516,7 +1516,7 @@ struct NavigationDetail_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/9.3.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/9.3.png)
 
 9.4 调整阴影半径来适配更小的图片。
 
@@ -1558,7 +1558,7 @@ struct NavigationDetail_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/9.4.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/9.4.png)
 
 我们可以使用按钮来控制用户是否将 landmark 标记为收藏。如果要修改，必须访问存储在 `UserData` 对象中的单个实质来源。
 
@@ -1680,7 +1680,7 @@ struct NavigationDetail_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/9.6.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/9.6.png)
 
 9.7 在分隔线下方，使用新的描述字段添加有关 landmark 的更多信息。
 
@@ -1762,7 +1762,7 @@ struct NavigationDetail_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/9.7.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/9.7.png)
 
 9.8 在详情视图的顶部插入地图，然后将其他内容向上偏移到稍微重叠。
 
@@ -1847,7 +1847,7 @@ struct NavigationDetail_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/9.8.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/9.8.png)
 
 9.9 添加一个“Open in Maps”按钮，单击会将 Maps app 打开到该位置。
 
@@ -1934,7 +1934,7 @@ struct NavigationDetail_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/9.9.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/9.9.png)
 
 9.10 将“Open in Maps”按钮放置在 overlay 中，使其显示在地图的右下角。
 
@@ -2030,13 +2030,13 @@ struct NavigationDetail_Previews: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/9.10.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/9.10.png)
 
 # 10. 组合主视图和详情视图
 
 现在我们已经构建了所有组件视图，接下来通过将主视图和详情视图合并到内容视图中来完善 app。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/10.0.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/10.0.png)
 
 10.1 在 `MacLandmarks` 目录中，选中 `ContentView.swift` 文件。
 
@@ -2060,7 +2060,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/10.1.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/10.1.png)
 
 10.2 给选中的 landmark 添加一个属性并用 `@State` 修饰。
 
@@ -2158,7 +2158,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/10.5.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/10.5.png)
 
 10.6 添加绑定到所选 landmark 的主视图。
 
@@ -2188,7 +2188,7 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/10.6.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/10.6.png)
 
 10.7 添加详情视图。
 
@@ -2224,10 +2224,10 @@ struct ContentView_Preview: PreviewProvider {
 }
 ```
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/10.7.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/10.7.png)
 
 10.8 构建并运行 app。
 
 尝试更改过滤器设置，或者在详情视图中单击特定 landmark 的收藏指示符，查看内容是如何响应变化。
 
-![](/Framework-Integration/3-Creating-a-macOS-App/Resource/10.8.png)
+![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/10.8.png)
