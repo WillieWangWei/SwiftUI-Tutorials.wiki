@@ -1,1 +1,1 @@
-[SwiftUI 纲要](./Creating-and-Combining-Views) - [绘制与动画](./Drawing-Paths-and-Shapes) - [App 设计与布局](./Composing-Complex-Interfaces) - [框架综合](./Interfacing-with-UIKit)
+[SwiftUI 纲要](./Creating-and-Combining-Views) - [绘制与动画](./Drawing-Paths-and-Shapes) - [App 设计与布局](./Composing-Complex-Interfaces) - [框架集成](./Interfacing-with-UIKit)

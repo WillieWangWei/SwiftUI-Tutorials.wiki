@@ -11,6 +11,7 @@
 * [组合复杂界面](./Composing-Complex-Interfaces)
 * [使用 UI 控件](./Working-with-UI-Controls)
 
-## 框架综合
+## 框架集成
 * [与 UIKit 协作](./Interfacing-with-UIKit)
 * [创建 watchOS App](./Creating-a-watchOS-App)
+* [创建 macOS App](./Creating-a-macOS-App)
