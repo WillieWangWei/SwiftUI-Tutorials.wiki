@@ -2032,7 +2032,7 @@ struct NavigationDetail_Previews: PreviewProvider {
 
 ![](https://raw.githubusercontent.com/wiki/WillieWangWei/SwiftUI-Tutorials/Framework-Integration/3-Creating-a-macOS-App/Resource/9.10.png)
 
-# 10. 组合主视图和详情视图
+## 10. 组合主视图和详情视图
 
 现在我们已经构建了所有组件视图，接下来通过将主视图和详情视图合并到内容视图中来完善 app。
 
