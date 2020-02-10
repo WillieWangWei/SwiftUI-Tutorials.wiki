@@ -9,7 +9,7 @@
 > 下载项目文件并按照以下步骤操作，也可以打开已完成的项目自行浏览代码。
 >
 > * 预计完成时间：20 分钟
-> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/6178892d17/AnimatingViewsAndTransitions.zip)
+> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/933cd4767e/AnimatingViewsAndTransitions.zip)
 
 ## 1. 给单个视图添加动画
 
