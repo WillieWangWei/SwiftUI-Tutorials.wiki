@@ -9,7 +9,7 @@
 > 下载项目文件并按照以下步骤操作，也可以打开已完成的项目自行浏览代码。
 > 
 > * 预计完成时间：25 分钟
-> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/1e3cb86862/CreatingAmacOSApp.zip)
+> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/b6253b6151/CreatingAmacOSApp.zip)
 
 ## 1. 添加一个 macOS Target
 
