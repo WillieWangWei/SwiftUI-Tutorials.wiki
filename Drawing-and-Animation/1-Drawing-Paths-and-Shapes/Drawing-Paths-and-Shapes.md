@@ -9,7 +9,7 @@
 > 下载项目文件并按照以下步骤操作，也可以打开已完成的项目自行浏览代码。
 >
 > * 预计完成时间：25 分钟
-> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/03f5d726da/DrawingPathsAndShapes.zip)
+> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/601d826545/DrawingPathsAndShapes.zip)
 
 ## 1. 创建一个徽章视图
 
