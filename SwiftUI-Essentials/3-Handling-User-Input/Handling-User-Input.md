@@ -7,7 +7,7 @@
 > 下载起始项目文件并按照以下步骤操作，也可以打开已完成的项目自行浏览代码。
 >
 > * 预计完成时间：20 分钟
-> * 初始项目文件：[下载](https://docs-assets.developer.apple.com/published/a91931c043/HandlingUserInput.zip)
+> * 初始项目文件：[下载](https://docs-assets.developer.apple.com/published/19f4aec129/HandlingUserInput.zip)
 
 ## 1. 标记用户收藏的地标
 
