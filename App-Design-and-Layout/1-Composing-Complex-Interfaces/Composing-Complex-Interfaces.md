@@ -7,7 +7,7 @@
 > 下载项目文件并按照以下步骤操作，也可以打开已完成的项目自行浏览代码。
 >
 > * 预计完成时间：20 分钟
-> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/f41b92b8da/ComposingComplexInterfaces.zip)
+> * 项目文件：[下载](https://docs-assets.developer.apple.com/published/1c2d37c455/WorkingWithUIControls.zip)
 
 ## 1. 添加主视图
 
