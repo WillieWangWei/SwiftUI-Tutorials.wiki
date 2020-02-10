@@ -9,7 +9,7 @@
 > 下载项目文件并按照以下步骤操作。
 >
 > * 预计完成时间：40 分钟
-> * 初始项目文件：[下载](https://docs-assets.developer.apple.com/published/c2c7dffe44/CreatingAndCombiningViews.zip)
+> * 初始项目文件：[下载](https://docs-assets.developer.apple.com/published/0901712034/CreatingAndCombiningViews.zip)
 
 ## 1. 创建一个新项目并且浏览画布
 
